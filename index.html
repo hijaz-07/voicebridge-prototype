@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a2c">
+<title>VoiceBridge — Your voice. Your next opportunity.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#152238; --muted:#6b7789; --navy:#101a2c; --paper:#f5f6fa;
+  --line:#e6e9f1; --purple:#6d54e6; --purple-soft:#eee9ff; --mint:#bdf4dc;
+  --white:#fff; --shadow:0 8px 26px rgba(20,34,56,.07);
+  --tab-h:58px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);line-height:1.5;
+  font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Manrope','DM Sans',sans-serif;margin:0;letter-spacing:-.02em;line-height:1.15}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,select{font:inherit;font-size:16px}
+svg{display:block}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px;border-radius:10px}
+
+/* ============ SHELL ============ */
+.wrap{width:100%;max-width:880px;margin:0 auto;padding:0 16px}
+
+.topbar{
+  position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);
+}
+.topbar-in{
+  height:58px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;max-width:880px;margin:0 auto;padding:0 16px;
+}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;letter-spacing:-.03em}
+.brand .mark{width:28px;height:28px;border-radius:9px;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:14px}
+.brand i{font-style:normal;color:var(--purple)}
+.topnav{display:none;gap:4px}
+.topnav button{padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px;color:#5d6a7e;transition:.15s}
+.topnav button.active{background:var(--purple-soft);color:var(--purple)}
+.lang{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:8px 10px;font-size:13px;font-weight:600;color:#4a5768;max-width:124px;
+}
+
+main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;padding:26px 20px 22px;color:#fff;
+  background:radial-gradient(120% 120% at 88% 0%, #24395e 0%, #101a2c 58%);
+}
+.hero::before{
+  content:'';position:absolute;width:280px;height:280px;right:-115px;top:-125px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%, #a9f2d3, #6cddc1 45%, #6d54e6 100%);
+  opacity:.38;filter:blur(6px);
+}
+.hero>*{position:relative;z-index:1}
+.eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--mint);margin-bottom:10px;
+}
+.hero h1{font-size:clamp(27px,8.5vw,40px);font-weight:800;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero .lede{color:#b7c4d8;font-size:14.5px;margin-top:10px;max-width:38ch}
+
+/* voice block */
+.voice{display:flex;align-items:center;gap:14px;margin-top:22px}
+.mic{
+  width:74px;height:74px;flex:none;border-radius:50%;position:relative;
+  background:var(--mint);color:#0e2233;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(120,240,200,.3);transition:.2s;
+}
+.mic svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.mic:active{transform:scale(.95)}
+.mic.listening{background:#ff7b8f;color:#fff;box-shadow:0 10px 26px rgba(255,123,143,.35)}
+.mic.listening::before{
+  content:'';position:absolute;inset:-9px;border-radius:50%;
+  border:2px solid rgba(255,123,143,.55);animation:ripple 1.5s ease-out infinite;
+}
+@keyframes ripple{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.voice-txt strong{display:block;font-family:'Manrope',sans-serif;font-size:16px;font-weight:800}
+.voice-txt small{display:block;color:#9fb0c8;font-size:12.5px;margin-top:3px}
+
+.ask{display:flex;gap:8px;margin-top:18px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.ask input{
+  flex:1;min-width:0;border:0;background:none;padding:11px 12px;outline:none;color:var(--ink);
+  border-radius:10px;
+}
+.ask input::placeholder{color:#98a2b3}
+.send{
+  width:44px;height:44px;flex:none;border-radius:12px;background:var(--purple);color:#fff;
+  display:grid;place-items:center;font-size:19px;transition:.15s;
+}
+.send:active{transform:scale(.94)}
+
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;white-space:nowrap;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#e6eef9;
+}
+.chip:active{background:rgba(255,255,255,.22)}
+
+/* ============ RESULTS ============ */
+.results{
+  margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:16px;box-shadow:var(--shadow);animation:pop .3s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.results-head{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.results-head .tick{
+  width:24px;height:24px;flex:none;border-radius:50%;background:#d9f7e9;color:#1f8060;
+  display:grid;place-items:center;font-size:13px;font-weight:800;
+}
+.results-head strong{font-family:'Manrope',sans-serif;font-size:15px;font-weight:800}
+.results .note{font-size:12.5px;color:var(--muted);margin:0 0 6px 33px}
+
+.row{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:10px;border-radius:14px;background:#fafbff;border:1px solid #eef0f7;
+  margin-top:8px;transition:.15s;
+}
+.row:active{background:#f1eeff;border-color:#e0d9ff}
+.row-txt{flex:1;min-width:0}
+.row-txt strong{display:block;font-size:14px;font-weight:700}
+.row-txt small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.row-go{color:var(--purple);font-weight:800;font-size:15px;flex:none}
+
+/* ============ SECTIONS ============ */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 12px}
+.sec-head h2{font-size:18px;font-weight:800}
+.sec-head .link{color:var(--purple);font-weight:700;font-size:13px;padding:4px 0}
+
+/* pathways */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.path{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;
+  text-align:left;transition:.18s;min-height:118px;display:flex;flex-direction:column;
+}
+.path:active{transform:scale(.975);background:#fbfbff}
+.path .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;margin-bottom:9px}
+.path h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.path p{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.path.learn .ico{background:#eee9ff}
+.path.earn .ico{background:#ffeedd}
+.path.build .ico{background:#ddf6ec}
+.path.grow .ico{background:#e0edff}
+
+/* horizontal scroll rail */
+.rail{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 76%;scroll-snap-align:start}
+
+/* ============ CARDS ============ */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.card-top{display:flex;align-items:center;gap:11px}
+.av{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.av.lav{background:#e8e2ff;color:#5745ba}
+.av.peach{background:#ffe6d3;color:#a85c22}
+.av.mint{background:#d9f7e9;color:#1f8060}
+.av.sky{background:#dcebff;color:#2f6bb5}
+.av.rose{background:#ffe0e9;color:#b54a6e}
+.av.violet{background:#f0e2ff;color:#7a45b8}
+.card-id strong{display:block;font-size:14.5px;font-weight:700}
+.card-id small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:#f1f8f4;color:#23805e;border-radius:7px;padding:4px 8px;font-size:10.5px;font-weight:800;letter-spacing:.03em}
+.quote{font-size:12.5px;color:var(--muted);line-height:1.55}
+.cover{height:76px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:linear-gradient(120deg,#d9f7ec,#e8e2ff)}
+.cover.warm{background:linear-gradient(120deg,#ffe6d3,#fff3d8)}
+.cover.cool{background:linear-gradient(120deg,#dbeaff,#e8e2ff)}
+.cover.rose{background:linear-gradient(120deg,#ffe0e9,#f0e2ff)}
+.card-title{font-size:14.5px;font-weight:700}
+.card-sub{font-size:12px;color:var(--muted);margin-top:-6px}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:12px;padding:11px 16px;font-weight:700;font-size:13.5px;
+  transition:.15s;min-height:44px;
+}
+.btn:active{transform:scale(.97)}
+.btn.soft{background:var(--purple-soft);color:var(--purple)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.full{width:100%}
+
+/* ============ PAGES ============ */
+.page{display:none}
+.page.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-title{font-size:clamp(24px,7vw,32px);font-weight:800;letter-spacing:-.035em;margin-top:6px}
+.page-lede{color:var(--muted);font-size:14px;margin-top:8px;max-width:46ch}
+.stack{display:grid;gap:12px;margin-top:16px}
+
+.filters{display:flex;gap:8px;overflow-x:auto;margin:18px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{
+  flex:none;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:9px 14px;font-size:12.5px;font-weight:700;color:#647187;min-height:38px;
+}
+.filters button.selected{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-top:16px}
+.panel h2{font-size:16.5px;font-weight:800}
+.panel p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
+.panel .ask{margin-top:14px;background:#f7f8fc;box-shadow:none;border:1px solid var(--line)}
+
+.steps{display:grid;gap:10px;margin-top:16px}
+.step{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.step .num{
+  width:26px;height:26px;flex:none;border-radius:9px;background:var(--purple-soft);color:var(--purple);
+  display:grid;place-items:center;font-size:12.5px;font-weight:800;
+}
+.step strong{display:block;font-size:13.5px;font-weight:700}
+.step small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+/* ============ TABBAR ============ */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);
+  background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  height:var(--tab-h);font-size:10.5px;font-weight:700;color:#8a94a6;letter-spacing:.01em;
+}
+.tabbar svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.active{color:var(--purple)}
+
+/* ============ TOAST / SHEET ============ */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--tab-h) + 20px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;z-index:60;
+  background:#17243a;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;
+  max-width:calc(100% - 32px);text-align:center;transition:.25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.backdrop{
+  position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(10,18,32,.5);
+}
+.backdrop.show{display:flex}
+.sheet{
+  width:100%;max-width:460px;background:#fff;border-radius:22px 22px 0 0;
+  padding:22px 20px calc(20px + env(safe-area-inset-bottom));
+  animation:sheetUp .26s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet h3{font-size:18px;font-weight:800}
+.sheet p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:8px}
+.sheet .btn{margin-top:18px}
+
+.footer{text-align:center;font-size:11.5px;color:#98a2b3;padding:26px 16px 8px}
+
+/* ============ DESKTOP ============ */
+@media(min-width:760px){
+  .topnav{display:flex}
+  .hero{padding:36px 32px 30px;border-radius:30px}
+  .chips{margin-left:0;margin-right:0;padding-left:0;padding-right:0;flex-wrap:wrap;overflow:visible}
+  .paths{grid-template-columns:repeat(4,1fr)}
+  .rail{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0;gap:14px}
+  .rail>*{flex:none}
+  .stack{grid-template-columns:repeat(2,1fr)}
+  .tabbar{display:none}
+  main{padding-bottom:40px}
+  .toast{bottom:24px}
+  .backdrop{align-items:center;padding:20px}
+  .sheet{border-radius:22px}
+  .filters{margin-left:0;margin-right:0;padding-left:0;padding-right:0;flex-wrap:wrap;overflow:visible}
+}
+@media(min-width:1000px){
+  .stack{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="mark">↗</span>voice<i>bridge</i></div>
+    <nav class="topnav" aria-label="Main">
+      <button data-nav="home" class="active">Home</button>
+      <button data-nav="learn">Learn</button>
+      <button data-nav="earn">Earn</button>
+      <button data-nav="build">Build</button>
+      <button data-nav="grow">Grow</button>
+    </nav>
+    <select class="lang" id="language" aria-label="Voice language">
+      <option value="en-IN">English</option>
+      <option value="ml-IN">മലയാളം</option>
+      <option value="hi-IN">हिन्दी</option>
+      <option value="ta-IN">தமிழ்</option>
+    </select>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section class="page active" id="home">
+
+    <div class="hero">
+      <p class="eyebrow">A student-powered opportunity network</p>
+      <h1>Your voice.<br>Your next <em>opportunity.</em></h1>
+      <p class="lede">Say what you need. We’ll connect you with the people, skills and projects that fit.</p>
+
+      <div class="voice">
+        <button class="mic" id="micBtn" aria-label="Start voice input">
+          <svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <div class="voice-txt">
+          <strong id="voiceStatus" aria-live="polite">Tap to speak</strong>
+          <small id="voiceSub">Or type your goal below</small>
+        </div>
+      </div>
+
+      <form class="ask" id="askForm">
+        <input id="voiceInput" type="text" placeholder="e.g. I want to learn Python"
+               autocomplete="off" enterkeyhint="search" aria-label="Describe what you need">
+        <button class="send" type="submit" aria-label="Find my match">→</button>
+      </form>
+
+      <div class="chips">
+        <button class="chip" data-prompt="I want to learn Python from a student mentor">Learn Python</button>
+        <button class="chip" data-prompt="I can teach graphic design and want to earn">Teach &amp; earn</button>
+        <button class="chip" data-prompt="Find students for an AI project">Find teammates</button>
+        <button class="chip" data-prompt="Show me opportunities to grow beyond my campus">Explore opportunities</button>
+      </div>
+    </div>
+
+    <div id="results" hidden></div>
+
+    <div class="sec-head"><h2>Four ways forward</h2></div>
+    <div class="paths">
+      <button class="path learn" data-nav="learn"><span class="ico">📚</span><h3>Learn</h3><p>Find peer mentors and get unstuck.</p></button>
+      <button class="path earn" data-nav="earn"><span class="ico">✨</span><h3>Earn</h3><p>Share your skills, run sessions.</p></button>
+      <button class="path build" data-nav="build"><span class="ico">🧩</span><h3>Build</h3><p>Find collaborators for your idea.</p></button>
+      <button class="path grow" data-nav="grow"><span class="ico">🚀</span><h3>Grow</h3><p>Challenges and real opportunities.</p></button>
+    </div>
+
+    <div class="sec-head"><h2>People to learn with</h2><button class="link" data-nav="learn">See all</button></div>
+    <div class="rail" id="homeMentors"></div>
+
+    <div class="sec-head"><h2>Ideas looking for teammates</h2><button class="link" data-nav="build">See all</button></div>
+    <div class="rail" id="homeProjects"></div>
+
+    <p class="footer">VoiceBridge · Prototype concept only · No live matching or payments connected</p>
+  </section>
+
+  <!-- ================= LEARN ================= -->
+  <section class="page" id="learn">
+    <p class="eyebrow" style="color:var(--purple)">Learn with peers</p>
+    <h1 class="page-title">Find your next mentor.</h1>
+    <p class="page-lede">Learn from students who have already walked the path you’re on.</p>
+
+    <div class="filters" id="mentorFilters">
+      <button class="selected" data-filter="all">All skills</button>
+      <button data-filter="programming">Programming</button>
+      <button data-filter="design">Design</button>
+      <button data-filter="data">Data &amp; AI</button>
+      <button data-filter="communication">Communication</button>
+    </div>
+
+    <div class="stack" id="mentorGrid"></div>
+    <p class="footer">Sample profiles for demonstration</p>
+  </section>
+
+  <!-- ================= EARN ================= -->
+  <section class="page" id="earn">
+    <p class="eyebrow" style="color:#c27b39">Share what you know</p>
+    <h1 class="page-title">Your skills have value.</h1>
+    <p class="page-lede">Teach what you’re good at and earn from it — on your own schedule.</p>
+
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><strong>Create your profile</strong><small>Add the skills you can teach and who you help.</small></div></div>
+      <div class="step"><span class="num">2</span><div><strong>Show your proof</strong><small>Portfolio links, certificates or sample work build trust.</small></div></div>
+      <div class="step"><span class="num">3</span><div><strong>Start offering sessions</strong><small>1:1 mentoring, small group classes or student services.</small></div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Start a demo mentor profile</h2>
+      <p>Verification and payments are preview-only in this prototype.</p>
+      <form class="ask" id="skillForm">
+        <input id="skillInput" type="text" placeholder="Your skill (e.g. Graphic design)" autocomplete="off" aria-label="Your skill">
+        <button class="send" type="submit" aria-label="Create demo profile">→</button>
+      </form>
+    </div>
+    <p class="footer">Prototype only — no real payments are processed</p>
+  </section>
+
+  <!-- ================= BUILD ================= -->
+  <section class="page" id="build">
+    <p class="eyebrow" style="color:#24936e">Make it together</p>
+    <h1 class="page-title">From idea to impact.</h1>
+    <p class="page-lede">Showcase what you’re building and find the people who make it better.</p>
+
+    <div class="sec-head"><h2>Community projects</h2></div>
+    <div class="stack" id="projectGrid"></div>
+
+    <div class="panel">
+      <h2>Submit a project</h2>
+      <p>A future version could verify software projects through GitHub history and contributions.</p>
+      <form class="ask" id="projectForm">
+        <input id="projectInput" type="text" placeholder="Project name" autocomplete="off" aria-label="Project name">
+        <button class="send" type="submit" aria-label="Preview submission">→</button>
+      </form>
+    </div>
+    <p class="footer">Demo listings only</p>
+  </section>
+
+  <!-- ================= GROW ================= -->
+  <section class="page" id="grow">
+    <p class="eyebrow" style="color:#5487ca">Beyond your campus</p>
+    <h1 class="page-title">Make your next move.</h1>
+    <p class="page-lede">Challenges, communities and opportunities that go past your college walls.</p>
+
+    <div class="sec-head"><h2>Opportunity board</h2></div>
+    <div class="stack" id="oppGrid"></div>
+    <p class="footer">Sample opportunities for the prototype</p>
+  </section>
+
+</div>
+</main>
+
+<nav class="tabbar" aria-label="Sections">
+  <button data-nav="home" class="active" aria-current="page">
+    <svg viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6V20a1 1 0 0 1-1 1h-5.5v-6.2h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+    <span>Home</span>
+  </button>
+  <button data-nav="learn">
+    <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2.5 2.5 0 0 0-2.5-2H4z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2.5 2.5 0 0 1 2.5-2H20z"/></svg>
+    <span>Learn</span>
+  </button>
+  <button data-nav="earn">
+    <svg viewBox="0 0 24 24"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.4 10.1 12.8 4.5 10.9 10.1 9z"/></svg>
+    <span>Earn</span>
+  </button>
+  <button data-nav="build">
+    <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+    <span>Build</span>
+  </button>
+  <button data-nav="grow">
+    <svg viewBox="0 0 24 24"><path d="M4 17.5 10 11l3.5 3.5L20 7"/><path d="M14.5 7H20v5.5"/></svg>
+    <span>Grow</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="backdrop" id="backdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h3 id="sheetTitle">Demo</h3>
+    <p id="sheetBody"></p>
+    <button class="btn dark full" id="sheetClose">Got it</button>
+  </div>
+</div>
+
+<script>
+/* ============ HELPERS ============ */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function openSheet(title, body, cta){
+  $('#sheetTitle').textContent = title;
+  $('#sheetBody').textContent = body;
+  $('#sheetClose').textContent = cta || 'Got it';
+  $('#backdrop').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet(){
+  $('#backdrop').classList.remove('show');
+  document.body.style.overflow = '';
+}
+$('#sheetClose').addEventListener('click', closeSheet);
+$('#backdrop').addEventListener('click', e => { if (e.target.id === 'backdrop') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* ============ DATA ============ */
+const MENTORS = [
+  { name:'Ananya S.', initials:'AS', tint:'lav', meta:'Python · Kochi', cats:['programming'],
+    tags:['Python','Beginner friendly'],
+    quote:'I make programming feel less intimidating, one small project at a time.' },
+  { name:'Rahul K.', initials:'RK', tint:'peach', meta:'UI / UX design · Bengaluru', cats:['design'],
+    tags:['Figma','UI design'],
+    quote:'Let’s turn your rough ideas into clear, thoughtful interfaces.' },
+  { name:'Meera F.', initials:'MF', tint:'mint', meta:'Data science · Chennai', cats:['data'],
+    tags:['SQL','Data & AI'],
+    quote:'Learn to ask better questions with data and build useful dashboards.' },
+  { name:'Arjun P.', initials:'AP', tint:'sky', meta:'Public speaking · Kozhikode', cats:['communication'],
+    tags:['Speaking','Confidence'],
+    quote:'Build confidence with presentations and clear, simple communication.' },
+  { name:'Nisha R.', initials:'NR', tint:'rose', meta:'Web development · Thrissur', cats:['programming'],
+    tags:['Web','HTML & CSS'],
+    quote:'Build your first responsive website — step by step, no jargon.' },
+  { name:'Dev M.', initials:'DM', tint:'violet', meta:'Machine learning · Hyderabad', cats:['data'],
+    tags:['ML','Data & AI'],
+    quote:'Understand ML concepts by working through small, real datasets.' }
+];
+
+const PROJECTS = [
+  { name:'Campus AI Assistant', meta:'AI / Education · 2 teammates wanted', emoji:'🤖', tint:'',
+    desc:'A student-built assistant that answers common campus questions.', tags:['Python','LLM'] },
+  { name:'GreenSteps', meta:'Sustainability · 1 teammate wanted', emoji:'🌱', tint:'warm',
+    desc:'A simple platform helping student communities track greener habits.', tags:['Web','Design'] },
+  { name:'CareConnect', meta:'HealthTech · 3 teammates wanted', emoji:'🩺', tint:'cool',
+    desc:'Exploring a clearer way to find trusted local health information.', tags:['Research','UX'] },
+  { name:'SkillSwap', meta:'Community · 2 teammates wanted', emoji:'🔁', tint:'rose',
+    desc:'A peer-to-peer space for students to exchange practical skills.', tags:['Community','Web'] },
+  { name:'StudySprint', meta:'Productivity · 1 teammate wanted', emoji:'⏱️', tint:'',
+    desc:'A collaborative study room for focused group learning sessions.', tags:['Product','Design'] }
+];
+
+const OPPS = [
+  { name:'Student Innovation Sprint', meta:'Online · Open to student teams', emoji:'💡', tint:'',
+    desc:'Turn a campus problem into a working prototype with a small team.', tags:['Build'] },
+  { name:'Design Portfolio Circle', meta:'Community · Beginner friendly', emoji:'🎨', tint:'warm',
+    desc:'Share your work, get feedback and learn from other designers.', tags:['Learn'] },
+  { name:'Research Buddy Network', meta:'Cross-college · Collaboration', emoji:'🔬', tint:'cool',
+    desc:'Find peers curious about the same research questions as you.', tags:['Connect'] }
+];
+
+/* ============ RENDERERS ============ */
+function mentorCard(m){
+  return `<article class="card">
+    <div class="card-top">
+      <span class="av ${m.tint}">${m.initials}</span>
+      <span class="card-id"><strong>${m.name}</strong><small>${m.meta}</small></span>
+    </div>
+    <div class="tags">${m.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    <p class="quote">“${m.quote}”</p>
+    <button class="btn soft full" data-profile="${m.name}" data-kind="mentor">View profile</button>
+  </article>`;
+}
+
+function projectCard(p){
+  return `<article class="card">
+    <div class="cover ${p.tint}">${p.emoji}</div>
+    <strong class="card-title">${p.name}</strong>
+    <small class="card-sub">${p.meta}</small>
+    <p class="quote">${p.desc}</p>
+    <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    <button class="btn soft full" data-profile="${p.name}" data-kind="project">View project</button>
+  </article>`;
+}
+
+/* home rails */
+$('#homeMentors').innerHTML  = MENTORS.slice(0, 4).map(mentorCard).join('');
+$('#homeProjects').innerHTML = PROJECTS.slice(0, 3).map(projectCard).join('');
+
+/* learn page */
+let activeFilter = 'all';
+function renderMentors(){
+  const list = activeFilter === 'all' ? MENTORS : MENTORS.filter(m => m.cats.includes(activeFilter));
+  $('#mentorGrid').innerHTML = list.length
+    ? list.map(mentorCard).join('')
+    : '<div class="panel" style="text-align:center;color:var(--muted)">No sample mentors in this category yet.</div>';
+}
+renderMentors();
+
+$$('#mentorFilters button').forEach(btn => btn.addEventListener('click', () => {
+  $$('#mentorFilters button').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  activeFilter = btn.dataset.filter;
+  renderMentors();
+}));
+
+/* build + grow pages */
+$('#projectGrid').innerHTML = PROJECTS.map(projectCard).join('');
+$('#oppGrid').innerHTML     = OPPS.map(projectCard).join('');
+
+/* profile sheet (event delegation) */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-profile]');
+  if (!el) return;
+  const isMentor = el.dataset.kind === 'mentor';
+  openSheet(
+    el.dataset.profile,
+    isMentor
+      ? 'This is a sample peer-mentor profile. In the real product this opens verified skills, reviews and a safe in-platform way to book a session.'
+      : 'This is a sample project listing. In the real product this opens the description, team details, repository links and a way to request to join.'
+  );
+});
+
+/* ============ NAVIGATION ============ */
+function go(page){
+  $$('.page').forEach(p => p.classList.toggle('active', p.id === page));
+  $$('[data-nav]').forEach(b => {
+    const on = b.dataset.nav === page;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$$('[data-nav]').forEach(b => b.addEventListener('click', () => go(b.dataset.nav)));
+
+/* ============ MATCHING ============ */
+function classify(q){
+  const s = q.toLowerCase();
+  if (/(earn|teach|paid|money|income|tutor|sell|offer|gig)/.test(s)) return 'earn';
+  if (/(project|team|collaborat|build|github|hackathon|teammate|partner)/.test(s)) return 'build';
+  if (/(opportunit|grow|challenge|community|beyond)/.test(s)) return 'grow';
+  if (/(learn|mentor|python|design|sql|data|study|course|skill|help)/.test(s)) return 'learn';
+  return 'grow';
+}
+
+function keywordFilter(items, q, getText){
+  const words = q.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 3);
+  if (!words.length) return items;
+  const hits = items.filter(it => words.some(w => getText(it).toLowerCase().includes(w)));
+  return hits.length ? hits : items;
+}
+
+function rowHTML(avatar, avatarClass, title, sub){
+  return `<div class="row">
+    <span class="av ${avatarClass}">${avatar}</span>
+    <span class="row-txt"><strong>${title}</strong><small>${sub}</small></span>
+    <span class="row-go">→</span>
+  </div>`;
+}
+
+const RESULT_META = {
+  learn: { title:'Peer mentors for you', cta:'See all mentors', page:'learn',
+           note:'Based on what you said, these mentors are the closest fit.' },
+  build: { title:'Projects open to teammates', cta:'Explore projects', page:'build',
+           note:'These student projects are looking for collaborators right now.' },
+  earn:  { title:'Earn by sharing your skill', cta:'Start your mentor profile', page:'earn',
+           note:'Here’s the simple path from your skill to your first session.' },
+  grow:  { title:'Opportunities to grow', cta:'Open opportunity board', page:'grow',
+           note:'Ways to take your work beyond your own campus.' }
+};
+
+function renderResults(cat, query){
+  const meta = RESULT_META[cat];
+  let rows = '';
+
+  if (cat === 'learn'){
+    const list = keywordFilter(MENTORS, query,
+      m => `${m.name} ${m.meta} ${m.tags.join(' ')}`).slice(0, 3);
+    rows = list.map(m => rowHTML(m.initials, m.tint, m.name, m.meta)).join('');
+  } else if (cat === 'build'){
+    const list = keywordFilter(PROJECTS, query,
+      p => `${p.name} ${p.meta} ${p.desc} ${p.tags.join(' ')}`).slice(0, 3);
+    rows = list.map(p => rowHTML(p.emoji, 'sky', p.name, p.meta)).join('');
+  } else if (cat === 'grow'){
+    const list = keywordFilter(OPPS, query,
+      o => `${o.name} ${o.meta} ${o.desc}`).slice(0, 3);
+    rows = list.map(o => rowHTML(o.emoji, 'mint', o.name, o.meta)).join('');
+  } else {
+    rows =
+      rowHTML('1', 'lav', 'Create your profile', 'Add the skills you can teach') +
+      rowHTML('2', 'lav', 'Add your proof', 'Portfolio, certificates, samples') +
+      rowHTML('3', 'lav', 'Offer your first session', '1:1 or a small group class');
+  }
+
+  $('#results').hidden = false;
+  $('#results').innerHTML = `
+    <div class="results">
+      <div class="results-head"><span class="tick">✓</span><strong>${meta.title}</strong></div>
+      <p class="note">${meta.note}</p>
+      ${rows}
+      <button class="btn dark full" style="margin-top:14px" data-nav="${meta.page}">${meta.cta} →</button>
+    </div>`;
+
+  $$('#results [data-nav]').forEach(b =>
+    b.addEventListener('click', () => go(b.dataset.nav)));
+
+  setTimeout(() => {
+    $('#results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 60);
+}
+
+function runMatch(rawQuery){
+  const q = (rawQuery ?? $('#voiceInput').value).trim();
+  if (!q){
+    toast('Say or type what you need first.');
+    $('#voiceInput').focus();
+    return;
+  }
+  renderResults(classify(q), q);
+}
+
+$('#askForm').addEventListener('submit', e => { e.preventDefault(); runMatch(); });
+
+$$('.chip').forEach(chip => chip.addEventListener('click', () => {
+  $('#voiceInput').value = chip.dataset.prompt;
+  runMatch(chip.dataset.prompt);
+}));
+
+/* ============ VOICE ============ */
+const micBtn   = $('#micBtn');
+const statusEl = $('#voiceStatus');
+const subEl    = $('#voiceSub');
+const inputEl  = $('#voiceInput');
+const SR       = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let listening = false;
+
+function setListening(on){
+  listening = on;
+  micBtn.classList.toggle('listening', on);
+  micBtn.setAttribute('aria-label', on ? 'Stop voice input' : 'Start voice input');
+}
+
+if (SR){
+  recognition = new SR();
+  recognition.interimResults = true;
+  recognition.continuous = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = () => {
+    setListening(true);
+    statusEl.textContent = 'Listening…';
+    subEl.textContent = 'Speak naturally — say what you need.';
+  };
+
+  recognition.onresult = (e) => {
+    let text = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) text += e.results[i][0].transcript;
+    inputEl.value = text;
+  };
+
+  recognition.onerror = (e) => {
+    setListening(false);
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed'){
+      statusEl.textContent = 'Microphone blocked';
+      subEl.textContent = 'Allow mic access, or type below.';
+      toast('Microphone permission is blocked. You can type instead.');
+    } else if (e.error === 'no-speech'){
+      statusEl.textContent = 'Tap to speak';
+      subEl.textContent = 'Didn’t catch that — try again or type.';
+    } else {
+      statusEl.textContent = 'Tap to speak';
+      subEl.textContent = 'Voice unavailable — you can type instead.';
+      toast('Voice input unavailable (' + e.error + '). Try typing.');
+    }
+  };
+
+  recognition.onend = () => {
+    setListening(false);
+    const text = inputEl.value.trim();
+    if (text){
+      statusEl.textContent = 'Got it!';
+      subEl.textContent = 'Finding your best matches…';
+      runMatch(text);
+    } else {
+      statusEl.textContent = 'Tap to speak';
+      subEl.textContent = 'Or type your goal below';
+    }
+  };
+}
+
+micBtn.addEventListener('click', () => {
+  if (!recognition){
+    toast('Voice isn’t supported in this browser. Please type instead.');
+    inputEl.focus();
+    return;
+  }
+  if (listening){
+    recognition.stop();
+    return;
+  }
+  recognition.lang = $('#language').value;
+  try {
+    recognition.start();
+  } catch (err) {
+    toast('Mic is busy — please try again.');
+  }
+});
+
+/* ============ FORMS ============ */
+$('#skillForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('#skillInput').value.trim();
+  if (!v){ toast('Add a skill first.'); $('#skillInput').focus(); return; }
+  $('#skillInput').value = '';
+  openSheet('Demo profile started',
+    `Your mentor profile for “${v}” would go live here. In the real product this step includes skill verification and a short portfolio review before learners can book you.`,
+    'Nice');
+});
+
+$('#projectForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('#projectInput').value.trim();
+  if (!v){ toast('Add a project name first.'); $('#projectInput').focus(); return; }
+  $('#projectInput').value = '';
+  openSheet('Project submission preview',
+    `“${v}” is ready for the next step. A production version would ask for a description, team details, portfolio or repository links, and verification consent.`,
+    'Got it');
+});
+</script>
+</body>
+</html>
