@@ -1,6 +1,6 @@
 # VoiceBridge – A Voice-First Student Opportunity Platform
 
-**Live Demo:** [YOUR GITHUB PAGES LINK HERE]
+**Live Demo:** [https://hijaz-07.github.io/voicebridge-prototype/]
 **Video Walkthrough:** [YOUR YOUTUBE LINK HERE]
 
 ## 💡 The Problem
