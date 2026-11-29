@@ -31,6 +31,3 @@ Frontend: HTML5, CSS3, Vanilla JavaScript (Mobile-first, responsive).
 Voice API: Web Speech API (SpeechRecognition) for natural language input.
 
 Deployment: Docker (Nginx Alpine image) & GitHub Pages.
-
-⚠️ Prototype Note
-This is a front-end prototype for the Scaler x WisprFlow Hackathon. Voice recognition relies on browser support (best experienced on Google Chrome). Payment flows and backend verification (e.g., GitHub verification for projects) are mocked for demonstration purposes.
