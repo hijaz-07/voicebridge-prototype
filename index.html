@@ -170,7 +170,6 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 .path.learn .ico{background:#eee9ff}
 .path.earn .ico{background:#ffeedd}
 .path.build .ico{background:#ddf6ec}
-.path.grow .ico{background:#e0edff}
 
 /* horizontal scroll rail */
 .rail{
@@ -284,7 +283,7 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 
 /* ============ TABBAR ============ */
 .tabbar{
-  position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);
   background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);
 }
@@ -328,7 +327,7 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
   .lang{max-width:124px}
   .hero{padding:36px 32px 30px;border-radius:30px}
   .chips{margin-left:0;margin-right:0;padding-left:0;padding-right:0;flex-wrap:wrap;overflow:visible}
-  .paths{grid-template-columns:repeat(4,1fr)}
+  .paths{grid-template-columns:repeat(3,1fr)}
   .rail{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0;gap:14px}
   .rail>*{flex:none}
   .stack{grid-template-columns:repeat(2,1fr)}
@@ -358,7 +357,6 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
       <button data-nav="learn">Learn</button>
       <button data-nav="earn">Earn</button>
       <button data-nav="build">Build</button>
-      <button data-nav="grow">Grow</button>
     </nav>
     <div class="topbar-actions">
       <select class="lang" id="language" aria-label="Voice language">
@@ -411,12 +409,11 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 
     <div id="results" hidden></div>
 
-    <div class="sec-head"><h2>Four ways forward</h2></div>
+    <div class="sec-head"><h2>Three ways forward</h2></div>
     <div class="paths">
       <button class="path learn" data-nav="learn"><span class="ico">📚</span><h3>Learn</h3><p>Find peer mentors and get unstuck.</p></button>
       <button class="path earn" data-nav="earn"><span class="ico">✨</span><h3>Earn</h3><p>Share your skills, run sessions.</p></button>
       <button class="path build" data-nav="build"><span class="ico">🧩</span><h3>Build</h3><p>Find collaborators for your idea.</p></button>
-      <button class="path grow" data-nav="grow"><span class="ico">🚀</span><h3>Grow</h3><p>Challenges and real opportunities.</p></button>
     </div>
 
     <div class="sec-head"><h2>People to learn with</h2><button class="link" data-nav="learn">See all</button></div>
@@ -539,17 +536,6 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
     <p class="footer">Community project listings</p>
   </section>
 
-  <!-- ================= GROW ================= -->
-  <section class="page" id="grow">
-    <p class="eyebrow" style="color:#5487ca">Beyond your campus</p>
-    <h1 class="page-title">Make your next move.</h1>
-    <p class="page-lede">Challenges, communities and opportunities that go past your college walls.</p>
-
-    <div class="sec-head"><h2>Opportunity board</h2></div>
-    <div class="stack" id="oppGrid"></div>
-    <p class="footer">Live opportunities board</p>
-  </section>
-
 </div>
 </main>
 
@@ -569,10 +555,6 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
   <button data-nav="build">
     <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
     <span>Build</span>
-  </button>
-  <button data-nav="grow">
-    <svg viewBox="0 0 24 24"><path d="M4 17.5 10 11l3.5 3.5L20 7"/><path d="M14.5 7H20v5.5"/></svg>
-    <span>Grow</span>
   </button>
 </nav>
 
@@ -747,8 +729,7 @@ document.addEventListener('keydown', e => {
 /* ============ STATE ============ */
 let mentors = [];
 let projects = [];
-let opportunities = [];
-let loadingState = { mentors: true, projects: true, opportunities: true };
+let loadingState = { mentors: true, projects: true };
 let activeFilter = 'all';
 let currentUser = null;
 let pendingFormAction = null;
@@ -865,7 +846,7 @@ function mentorCard(m){
   </article>`;
 }
 
-function projectCard(p, kind = 'project'){
+function projectCard(p){
   const name = p.name || 'Untitled';
   const meta = p.meta || '';
   const emoji = p.emoji || '🚀';
@@ -873,7 +854,6 @@ function projectCard(p, kind = 'project'){
   const desc = p.desc || '';
   const tags = Array.isArray(p.tags) ? p.tags : [];
   const repoUrl = safeUrl(p.repoLink);
-  const label = kind === 'opportunity' ? 'View opportunity' : 'View project';
 
   return `<article class="card">
     <div class="cover ${tint}">${esc(emoji)}</div>
@@ -883,7 +863,7 @@ function projectCard(p, kind = 'project'){
     <div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
     ${repoUrl ? `<a class="card-link" href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer">View Repository ↗</a>` : ''}
     <div class="card-actions">
-      <button class="btn soft full" data-profile="${esc(name)}" data-id="${esc(p.id)}" data-kind="${kind}">${label}</button>
+      <button class="btn soft full" data-profile="${esc(name)}" data-id="${esc(p.id)}" data-kind="project">View project</button>
     </div>
   </article>`;
 }
@@ -898,7 +878,7 @@ function renderHomeRails(){
   $('#homeProjects').innerHTML = loadingState.projects
     ? skeletonCards(3)
     : projects.length
-      ? projects.slice(0, 3).map(p => projectCard(p, 'project')).join('')
+      ? projects.slice(0, 3).map(projectCard).join('')
       : '<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">No projects yet. Submit an idea in Build!</div>';
 }
 
@@ -921,25 +901,14 @@ function renderProjects(){
     return;
   }
   $('#projectGrid').innerHTML = projects.length
-    ? projects.map(p => projectCard(p, 'project')).join('')
+    ? projects.map(projectCard).join('')
     : '<div class="panel" style="text-align:center;color:var(--muted)">No community projects yet. Be the first to submit one below!</div>';
-}
-
-function renderOpportunities(){
-  if (loadingState.opportunities){
-    $('#oppGrid').innerHTML = skeletonCards(3);
-    return;
-  }
-  $('#oppGrid').innerHTML = opportunities.length
-    ? opportunities.map(o => projectCard(o, 'opportunity')).join('')
-    : '<div class="panel" style="text-align:center;color:var(--muted)">No opportunities posted yet.</div>';
 }
 
 function renderAllViews(){
   renderHomeRails();
   renderMentors();
   renderProjects();
-  renderOpportunities();
   if (!$('#results').hidden && lastSearchQuery){
     renderResults(classify(lastSearchQuery), lastSearchQuery, false);
   }
@@ -965,18 +934,12 @@ document.addEventListener('click', e => {
       ? `${m.meta || 'Peer Mentor'}${m.quote ? ` — “${m.quote}”` : ''}${Array.isArray(m.tags) && m.tags.length ? ` Skills: ${m.tags.join(', ')}.` : ''}`
       : 'Peer mentor profile on VoiceBridge.';
     openSheet(el.dataset.profile, body, 'Got it', m?.portfolioLink, 'View Proof ↗');
-  } else if (kind === 'project'){
+  } else {
     const p = projects.find(item => item.id === id);
     const body = p
       ? `${p.meta || 'Community project'}${p.desc ? ` — ${p.desc}` : ''}${Array.isArray(p.tags) && p.tags.length ? ` Tags: ${p.tags.join(', ')}.` : ''}`
       : 'Community project on VoiceBridge.';
     openSheet(el.dataset.profile, body, 'Got it', p?.repoLink, 'View Repository ↗');
-  } else {
-    const o = opportunities.find(item => item.id === id);
-    const body = o
-      ? `${o.meta || 'Opportunity'}${o.desc ? ` — ${o.desc}` : ''}`
-      : 'Opportunity listing on VoiceBridge.';
-    openSheet(el.dataset.profile, body);
   }
 });
 
@@ -999,9 +962,8 @@ function classify(q){
   // Added \b to prevent "earn" from matching inside "learn"
   if (/\b(earn|teach|paid|money|income|tutor|sell|offer|gig)/.test(s)) return 'earn';
   if (/\b(project|team|collaborat|build|github|hackathon|teammate|partner)/.test(s)) return 'build';
-  if (/\b(opportunit|grow|challenge|community|beyond)/.test(s)) return 'grow';
   if (/\b(learn|mentor|python|design|sql|data|study|course|skill|help)/.test(s)) return 'learn';
-  return 'grow';
+  return 'learn';
 }
 
 function keywordFilter(items, q, getText){
@@ -1025,9 +987,7 @@ const RESULT_META = {
   build: { title:'Projects open to teammates', cta:'Explore projects', page:'build',
            note:'These student projects are looking for collaborators right now.' },
   earn:  { title:'Earn by sharing your skill', cta:'Start your mentor profile', page:'earn',
-           note:'Here’s the simple path from your skill to your first session.' },
-  grow:  { title:'Opportunities to grow', cta:'Open opportunity board', page:'grow',
-           note:'Ways to take your work beyond your own campus.' }
+           note:'Here’s the simple path from your skill to your first session.' }
 };
 
 function renderResults(cat, query, shouldScroll = true){
@@ -1058,16 +1018,6 @@ function renderResults(cat, query, shouldScroll = true){
       const list = keywordFilter(projects, query,
         p => `${p.name || ''} ${p.meta || ''} ${p.desc || ''} ${(p.tags || []).join(' ')}`).slice(0, 3);
       rows = list.map(p => rowHTML(p.emoji || '🚀', 'sky', p.name || 'Untitled Project', p.meta || 'Community project')).join('');
-    }
-  } else if (cat === 'grow'){
-    if (loadingState.opportunities){
-      rows = rowHTML('…', 'mint', 'Loading opportunities...', 'Fetching live opportunities from Firestore');
-    } else if (!opportunities.length){
-      rows = rowHTML('!', 'mint', 'No opportunities listed yet', 'Check back soon for new listings');
-    } else {
-      const list = keywordFilter(opportunities, query,
-        o => `${o.name || ''} ${o.meta || ''} ${o.desc || ''} ${(o.tags || []).join(' ')}`).slice(0, 3);
-      rows = list.map(o => rowHTML(o.emoji || '💡', 'mint', o.name || 'Opportunity', o.meta || '')).join('');
     }
   } else {
     rows =
@@ -1239,25 +1189,8 @@ async function subscribeCollections(){
         toast(err.message || 'Failed to load projects.');
       }
     );
-
-    onSnapshot(
-      collection(db, 'opportunities'),
-      (snap) => {
-        opportunities = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        loadingState.opportunities = false;
-        renderOpportunities();
-        if (!$('#results').hidden && lastSearchQuery && classify(lastSearchQuery) === 'grow'){
-          renderResults('grow', lastSearchQuery, false);
-        }
-      },
-      (err) => {
-        loadingState.opportunities = false;
-        renderOpportunities();
-        toast(err.message || 'Failed to load opportunities.');
-      }
-    );
   } catch (err) {
-    loadingState = { mentors: false, projects: false, opportunities: false };
+    loadingState = { mentors: false, projects: false };
     renderAllViews();
     toast(err.message || 'Failed to connect to Firestore.');
   }
@@ -1447,12 +1380,10 @@ try {
 
   subscribeCollections();
 } catch (err) {
-  loadingState = { mentors: false, projects: false, opportunities: false };
+  loadingState = { mentors: false, projects: false };
   renderAllViews();
   toast(err.message || 'Failed to initialize Firebase.');
 }
 </script>
 </body>
 </html>
-```
-```
