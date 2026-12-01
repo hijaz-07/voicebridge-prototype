@@ -318,6 +318,83 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 .sheet p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:8px}
 .sheet .btn{margin-top:18px}
 .sheet .btn + .btn{margin-top:10px}
+#mentorRequestBox{margin-top:14px}
+#mentorRequestBox .btn{margin-top:0}
+.owner-note{
+  margin-top:14px;padding:10px 12px;border-radius:10px;
+  background:#f7f8fc;border:1px solid var(--line);color:var(--muted);
+  font-size:13px;font-weight:600;text-align:center;
+}
+.inbox-list{display:grid;gap:10px;margin-top:14px;max-height:58vh;overflow-y:auto}
+.inbox-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;
+  background:#f7f8fc;border:1px solid var(--line);border-radius:14px;padding:12px;transition:.15s;
+}
+.inbox-item:hover,.inbox-item:active{background:#f1eeff;border-color:#e0d9ff}
+.inbox-item.unread{background:#f4f1ff;border-color:#d8cffd}
+.inbox-item-main{flex:1;min-width:0}
+.inbox-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.inbox-item strong{display:block;font-size:13.5px;font-weight:700;line-height:1.35}
+.inbox-time{font-size:11px;color:var(--muted);flex:none}
+.inbox-snippet{font-size:12.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox-dot{width:9px;height:9px;border-radius:50%;background:var(--purple);flex:none}
+
+.chat-sheet{display:flex;flex-direction:column;max-height:86vh}
+.chat-view{display:flex;flex-direction:column;min-height:0;flex:1}
+.chat-view[hidden]{display:none}
+.chat-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.chat-header-left{display:flex;align-items:center;gap:8px;min-width:0}
+.chat-header-titles{min-width:0}
+.chat-header h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-header small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-back{
+  border:1px solid var(--line);background:#f7f8fc;color:var(--ink);border-radius:10px;
+  padding:6px 10px;font-size:12.5px;font-weight:700;flex:none;
+}
+.chat-messages{
+  display:flex;flex-direction:column;gap:10px;overflow-y:auto;
+  min-height:240px;max-height:52vh;padding:14px 2px;
+}
+.chat-msg-wrap{display:flex;flex-direction:column;max-width:82%}
+.chat-msg-wrap.me{align-self:flex-end;align-items:flex-end}
+.chat-msg-wrap.them{align-self:flex-start;align-items:flex-start}
+.chat-bubble-me{
+  align-self:flex-end;background:var(--purple);color:#fff;
+  padding:10px 13px;border-radius:16px 16px 4px 16px;font-size:13.5px;line-height:1.45;word-break:break-word;
+}
+.chat-bubble-them{
+  align-self:flex-start;background:#f1f5f9;color:var(--ink);
+  padding:10px 13px;border-radius:16px 16px 16px 4px;font-size:13.5px;line-height:1.45;word-break:break-word;
+}
+.chat-meta{font-size:10.5px;color:var(--muted);margin-top:3px;padding:0 4px}
+.chat-form{display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--line);margin-top:4px}
+.chat-form input{
+  flex:1;min-width:0;border:1px solid var(--line);background:#f7f8fc;border-radius:12px;
+  padding:10px 12px;outline:none;color:var(--ink);font-size:15px;
+}
+.chat-form input:focus{border-color:var(--purple);background:#fff}
+.chat-send{
+  flex:none;border-radius:12px;background:var(--purple);color:#fff;
+  padding:0 16px;font-weight:700;font-size:13.5px;min-height:42px;
+}
+.chat-send:disabled{opacity:.6;cursor:not-allowed}
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ff4d4f;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 999px;
+  padding: 2px 5px;
+  min-width: 18px;
+  height: 18px;
+  line-height: 11px;
+  text-align: center;
+  border: 2px solid white;
+  display: none; /* Hidden by default */
+}
 
 .footer{text-align:center;font-size:11.5px;color:#98a2b3;padding:26px 16px 8px}
 
@@ -359,12 +436,10 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
       <button data-nav="build">Build</button>
     </nav>
     <div class="topbar-actions">
-      <select class="lang" id="language" aria-label="Voice language">
-        <option value="en-IN">English</option>
-        <option value="ml-IN">മലയാളം</option>
-        <option value="hi-IN">हिन्दी</option>
-        <option value="ta-IN">தமிழ்</option>
-      </select>
+      <button id="inboxBtn" type="button" aria-label="Mentorship Chat" style="display:none; position:relative; padding:8px; border-radius:10px; border:1px solid var(--line); background:#fff; cursor:pointer; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span id="inboxBadge" class="badge">0</span>
+      </button>
       <div class="auth-area" id="authArea">
         <button class="auth-btn primary" id="signInBtn" type="button">Sign In</button>
       </div>
@@ -565,7 +640,42 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
     <h3 id="sheetTitle">Details</h3>
     <p id="sheetBody"></p>
     <a class="btn soft full" id="sheetLink" target="_blank" rel="noopener noreferrer" hidden></a>
-    <button class="btn dark full" id="sheetClose">Got it</button>
+    <div id="ownerNote" class="owner-note" hidden>This is your own profile/project.</div>
+    <div id="mentorRequestBox" hidden>
+      <input type="text" id="requestMsgInput" placeholder="Write a message..." style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; margin-bottom:10px;">
+      <button class="btn dark full" id="sendRequestBtn" type="button">Send Message</button>
+    </div>
+    <button class="btn soft full" id="sheetClose">Got it</button>
+  </div>
+</div>
+
+<div class="backdrop" id="inboxModal">
+  <div class="sheet chat-sheet" role="dialog" aria-modal="true" aria-labelledby="inboxTitle">
+    <div id="chatListView" class="chat-view">
+      <div class="chat-header">
+        <h3 id="inboxTitle">Messages</h3>
+      </div>
+      <div id="inboxList" class="inbox-list"></div>
+      <button class="btn dark full" id="inboxCloseBtn" type="button">Close</button>
+    </div>
+
+    <div id="chatThreadView" class="chat-view" hidden>
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <button class="chat-back" id="chatBackBtn" type="button">← Back</button>
+          <div class="chat-header-titles">
+            <h3 id="chatThreadTitle">Chat</h3>
+            <small id="chatThreadSub"></small>
+          </div>
+        </div>
+        <button class="chat-back" id="chatThreadCloseBtn" type="button" aria-label="Close chat">✕</button>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <form class="chat-form" id="chatSendForm">
+        <input id="chatMessageInput" type="text" placeholder="Write a message..." autocomplete="off" aria-label="Chat message">
+        <button class="chat-send" id="chatSendBtn" type="submit">Send</button>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -598,9 +708,16 @@ import {
 import {
   getFirestore,
   collection,
+  doc,
   getDocs,
   onSnapshot,
   addDoc,
+  setDoc,
+  updateDoc,
+  arrayUnion,
+  Timestamp,
+  query,
+  where,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
@@ -676,7 +793,7 @@ function toast(msg){
   toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
-function openSheet(title, body, cta, linkUrl, linkLabel){
+function openSheet(title, body, cta, linkUrl, linkLabel, chatTarget = null, isOwner = false){
   $('#sheetTitle').textContent = title;
   $('#sheetBody').textContent = body;
   const linkEl = $('#sheetLink');
@@ -689,16 +806,55 @@ function openSheet(title, body, cta, linkUrl, linkLabel){
     linkEl.removeAttribute('href');
     linkEl.hidden = true;
   }
+
+  activeChatTarget = chatTarget;
+  const reqBox = $('#mentorRequestBox');
+  const ownerNote = $('#ownerNote');
+
+  if (isOwner){
+    ownerNote.hidden = false;
+    reqBox.hidden = true;
+  } else if (chatTarget){
+    ownerNote.hidden = true;
+    $('#requestMsgInput').value = '';
+    reqBox.hidden = false;
+  } else {
+    ownerNote.hidden = true;
+    reqBox.hidden = true;
+  }
+
   $('#sheetClose').textContent = cta || 'Got it';
   $('#backdrop').classList.add('show');
   document.body.style.overflow = 'hidden';
 }
 function closeSheet(){
+  activeChatTarget = null;
   $('#backdrop').classList.remove('show');
   document.body.style.overflow = '';
 }
 $('#sheetClose').addEventListener('click', closeSheet);
 $('#backdrop').addEventListener('click', e => { if (e.target.id === 'backdrop') closeSheet(); });
+
+function openInboxModal(){
+  showChatListView();
+  $('#inboxModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeInboxModal(){
+  if (unsubscribeThread){
+    unsubscribeThread();
+    unsubscribeThread = null;
+  }
+  activeChatId = null;
+  activeChatDoc = null;
+  $('#inboxModal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+$('#inboxCloseBtn').addEventListener('click', closeInboxModal);
+$('#chatThreadCloseBtn').addEventListener('click', closeInboxModal);
+$('#inboxModal').addEventListener('click', e => {
+  if (e.target.id === 'inboxModal') closeInboxModal();
+});
 
 function openAuthModal(){
   $('#authBackdrop').classList.add('show');
@@ -721,6 +877,7 @@ $('#authBackdrop').addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closeSheet();
+    closeInboxModal();
     pendingFormAction = null;
     closeAuthModal();
   }
@@ -733,7 +890,15 @@ let loadingState = { mentors: true, projects: true };
 let activeFilter = 'all';
 let currentUser = null;
 let pendingFormAction = null;
+let activeChatTarget = null;
 let lastSearchQuery = '';
+let chatThreadsMap = new Map();
+let chatThreads = [];
+let activeChatId = null;
+let activeChatDoc = null;
+let unsubscribeSentChats = null;
+let unsubscribeReceivedChats = null;
+let unsubscribeThread = null;
 
 /* ============ AUTHENTICATION ============ */
 function renderAuthArea(user){
@@ -921,6 +1086,12 @@ $$('#mentorFilters button').forEach(btn => btn.addEventListener('click', () => {
   renderMentors();
 }));
 
+function extractCreatorName(p){
+  if (p?.authorName) return p.authorName;
+  const m = /^By\s+(.+?)\s+·/i.exec(String(p?.meta || ''));
+  return m ? m[1].trim() : (p?.name || 'Project Owner');
+}
+
 /* profile sheet (event delegation) */
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-profile]');
@@ -930,16 +1101,31 @@ document.addEventListener('click', e => {
 
   if (kind === 'mentor'){
     const m = mentors.find(item => item.id === id);
+    const isOwner = Boolean(currentUser && m && m.authorId === currentUser.uid);
     const body = m
       ? `${m.meta || 'Peer Mentor'}${m.quote ? ` — “${m.quote}”` : ''}${Array.isArray(m.tags) && m.tags.length ? ` Skills: ${m.tags.join(', ')}.` : ''}`
       : 'Peer mentor profile on VoiceBridge.';
-    openSheet(el.dataset.profile, body, 'Got it', m?.portfolioLink, 'View Proof ↗');
+    const contextName = m?.skill ? `${m.skill} Mentorship` : (m?.meta || 'Mentorship');
+    const chatTarget = m ? {
+      recipientId: m.authorId || m.id || '',
+      recipientName: m.name || el.dataset.profile,
+      contextType: 'mentor',
+      contextName
+    } : null;
+    openSheet(el.dataset.profile, body, 'Close', m?.portfolioLink, 'View Proof ↗', chatTarget, isOwner);
   } else {
     const p = projects.find(item => item.id === id);
+    const isOwner = Boolean(currentUser && p && p.authorId === currentUser.uid);
     const body = p
       ? `${p.meta || 'Community project'}${p.desc ? ` — ${p.desc}` : ''}${Array.isArray(p.tags) && p.tags.length ? ` Tags: ${p.tags.join(', ')}.` : ''}`
       : 'Community project on VoiceBridge.';
-    openSheet(el.dataset.profile, body, 'Got it', p?.repoLink, 'View Repository ↗');
+    const chatTarget = p ? {
+      recipientId: p.authorId || p.id || '',
+      recipientName: extractCreatorName(p),
+      contextType: 'project',
+      contextName: p.name || el.dataset.profile
+    } : null;
+    openSheet(el.dataset.profile, body, 'Close', p?.repoLink, 'View Repository ↗', chatTarget, isOwner);
   }
 });
 
@@ -1136,7 +1322,7 @@ micBtn.addEventListener('click', () => {
     recognition.stop();
     return;
   }
-  recognition.lang = $('#language').value;
+  recognition.lang = 'en-IN';
   try {
     recognition.start();
   } catch (err) {
@@ -1341,6 +1527,7 @@ async function submitProject(){
       tags,
       repoLink,
       authorId: currentUser.uid,
+      authorName: creator,
       createdAt: serverTimestamp()
     });
     $('#projectForm').reset();
@@ -1363,6 +1550,412 @@ $('#projectForm').addEventListener('submit', async e => {
   await ensureSignedInThen(submitProject);
 });
 
+/* ============ UNIFIED CHAT & INBOX ============ */
+async function sendMessage(recipientId, recipientName, contextType, contextName){
+  if (!currentUser){
+    toast('Please sign in with Google to send a message.');
+    return;
+  }
+
+  const senderId = currentUser.uid;
+  if (senderId === recipientId) return;
+
+  const text = $('#requestMsgInput').value.trim();
+  if (!text){
+    toast('Please write a message first.');
+    $('#requestMsgInput').focus();
+    return;
+  }
+
+  if (!recipientId){
+    toast('Recipient ID is missing.');
+    return;
+  }
+
+  const btn = $('#sendRequestBtn');
+  const prevText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  try {
+    const senderName = currentUser.displayName || 'Student';
+    const chatRef = doc(collection(db, 'requests'));
+    await setDoc(chatRef, {
+      chatId: chatRef.id,
+      senderId,
+      senderName,
+      recipientId,
+      recipientName,
+      contextType: String(contextType || 'mentor').toLowerCase(),
+      contextName,
+      messages: [
+        {
+          senderId,
+          senderName,
+          text,
+          createdAt: Timestamp.now()
+        }
+      ],
+      isReadBySender: true,
+      isReadByRecipient: false,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    $('#requestMsgInput').value = '';
+    closeSheet();
+    toast(`Message sent to ${recipientName}!`);
+  } catch (err) {
+    toast(err.message || 'Failed to send message.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = prevText;
+  }
+}
+
+$('#sendRequestBtn').addEventListener('click', async () => {
+  if (!activeChatTarget){
+    toast('No recipient selected.');
+    return;
+  }
+  await ensureSignedInThen(async () => {
+    const { recipientId, recipientName, contextType, contextName } = activeChatTarget;
+    if (currentUser && recipientId === currentUser.uid){
+      $('#mentorRequestBox').hidden = true;
+      $('#ownerNote').hidden = false;
+      return;
+    }
+    await sendMessage(recipientId, recipientName, contextType, contextName);
+  });
+});
+
+function toMillis(ts){
+  if (!ts) return 0;
+  if (typeof ts.toMillis === 'function') return ts.toMillis();
+  if (typeof ts.seconds === 'number') return ts.seconds * 1000;
+  if (ts instanceof Date) return ts.getTime();
+  return 0;
+}
+
+function formatChatTime(ts){
+  const ms = toMillis(ts);
+  if (!ms) return '';
+  const d = new Date(ms);
+  const now = new Date();
+  if (d.toDateString() === now.toDateString()){
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+  return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+}
+
+function getThreadSenderId(r){
+  return r.senderId || r.studentId || '';
+}
+
+function getThreadSenderName(r){
+  return r.senderName || r.studentName || 'Student';
+}
+
+function getThreadRecipientId(r){
+  return r.recipientId || r.mentorId || '';
+}
+
+function getThreadRecipientName(r){
+  return r.recipientName || r.mentorName || 'Mentor';
+}
+
+function getThreadContextName(r){
+  if (r.contextName) return r.contextName;
+  return r.contextType === 'project' ? 'Project' : 'Mentorship';
+}
+
+function isThreadUnreadFor(r, uid){
+  if (!uid) return false;
+  if (getThreadRecipientId(r) === uid){
+    if (typeof r.isReadByRecipient === 'boolean') return !r.isReadByRecipient;
+    if (typeof r.isReadByMentor === 'boolean') return !r.isReadByMentor;
+  }
+  if (getThreadSenderId(r) === uid){
+    if (typeof r.isReadBySender === 'boolean') return !r.isReadBySender;
+    if (typeof r.isReadByStudent === 'boolean') return !r.isReadByStudent;
+  }
+  return false;
+}
+
+function normalizeMessages(r){
+  if (Array.isArray(r.messages) && r.messages.length) return r.messages;
+  const fallback = [];
+  if (r.message){
+    fallback.push({
+      senderId: getThreadSenderId(r),
+      senderName: getThreadSenderName(r),
+      text: r.message,
+      createdAt: r.createdAt
+    });
+  }
+  if (r.mentorReply){
+    fallback.push({
+      senderId: getThreadRecipientId(r),
+      senderName: getThreadRecipientName(r),
+      text: r.mentorReply,
+      createdAt: r.updatedAt || r.createdAt
+    });
+  }
+  return fallback;
+}
+
+function setBadgeCount(count){
+  const badge = $('#inboxBadge');
+  if (!badge) return;
+  if (count > 0){
+    badge.textContent = count > 99 ? '99+' : String(count);
+    badge.style.display = 'block';
+  } else {
+    badge.textContent = '0';
+    badge.style.display = 'none';
+  }
+}
+
+function rebuildChatList(){
+  chatThreads = Array.from(chatThreadsMap.values())
+    .sort((a, b) => (toMillis(b.updatedAt) || toMillis(b.createdAt)) - (toMillis(a.updatedAt) || toMillis(a.createdAt)));
+
+  const unreadCount = currentUser
+    ? chatThreads.filter(t => isThreadUnreadFor(t, currentUser.uid)).length
+    : 0;
+  setBadgeCount(unreadCount);
+  renderChatList();
+}
+
+function subscribeChats(){
+  if (unsubscribeSentChats){ unsubscribeSentChats(); unsubscribeSentChats = null; }
+  if (unsubscribeReceivedChats){ unsubscribeReceivedChats(); unsubscribeReceivedChats = null; }
+  chatThreadsMap.clear();
+  chatThreads = [];
+  setBadgeCount(0);
+
+  if (!currentUser || !db){
+    renderChatList();
+    return;
+  }
+
+  const uid = currentUser.uid;
+  const sentBucket = new Map();
+  const receivedBucket = new Map();
+
+  const syncMerged = () => {
+    chatThreadsMap.clear();
+    sentBucket.forEach((v, k) => chatThreadsMap.set(k, v));
+    receivedBucket.forEach((v, k) => chatThreadsMap.set(k, v));
+    rebuildChatList();
+  };
+
+  unsubscribeSentChats = onSnapshot(
+    query(collection(db, 'requests'), where('senderId', '==', uid)),
+    (snap) => {
+      sentBucket.clear();
+      snap.docs.forEach(d => sentBucket.set(d.id, { id: d.id, ...d.data() }));
+      syncMerged();
+    },
+    (err) => {
+      toast(err.message || 'Failed to load sent chats.');
+    }
+  );
+
+  unsubscribeReceivedChats = onSnapshot(
+    query(collection(db, 'requests'), where('recipientId', '==', uid)),
+    (snap) => {
+      receivedBucket.clear();
+      snap.docs.forEach(d => receivedBucket.set(d.id, { id: d.id, ...d.data() }));
+      syncMerged();
+    },
+    (err) => {
+      toast(err.message || 'Failed to load incoming chats.');
+    }
+  );
+}
+
+function renderChatList(){
+  const listEl = $('#inboxList');
+  if (!listEl) return;
+
+  if (!currentUser){
+    listEl.innerHTML = '<p style="color:var(--muted)">Please sign in to view your messages.</p>';
+    return;
+  }
+
+  if (!chatThreads.length){
+    listEl.innerHTML = '<p style="color:var(--muted)">No conversations yet. Visit Learn or Build to message someone!</p>';
+    return;
+  }
+
+  listEl.innerHTML = chatThreads.map(r => {
+    const isSender = getThreadSenderId(r) === currentUser.uid;
+    const partnerName = esc(isSender ? getThreadRecipientName(r) : getThreadSenderName(r));
+    const contextName = esc(getThreadContextName(r));
+    const titleLine = `Chat with ${partnerName} regarding ${contextName}`;
+    const msgs = normalizeMessages(r);
+    const lastMsg = msgs.length ? msgs[msgs.length - 1] : null;
+    const snippet = esc(lastMsg?.text || 'No messages yet');
+    const timeStr = esc(formatChatTime(r.updatedAt || lastMsg?.createdAt || r.createdAt));
+    const isUnread = isThreadUnreadFor(r, currentUser.uid);
+
+    return `<button class="inbox-item${isUnread ? ' unread' : ''}" type="button" data-chat-id="${esc(r.id)}">
+      <div class="inbox-item-main">
+        <div class="inbox-head">
+          <strong>${titleLine}</strong>
+          <span class="inbox-time">${timeStr}</span>
+        </div>
+        <div class="inbox-snippet">${snippet}</div>
+      </div>
+      ${isUnread ? '<span class="inbox-dot" aria-label="Unread"></span>' : ''}
+    </button>`;
+  }).join('');
+}
+
+function showChatListView(){
+  if (unsubscribeThread){
+    unsubscribeThread();
+    unsubscribeThread = null;
+  }
+  activeChatId = null;
+  activeChatDoc = null;
+  $('#chatThreadView').hidden = true;
+  $('#chatListView').hidden = false;
+  renderChatList();
+}
+
+function renderChatMessages(data){
+  const box = $('#chatMessages');
+  if (!box || !currentUser) return;
+  const msgs = normalizeMessages(data);
+
+  if (!msgs.length){
+    box.innerHTML = '<p style="color:var(--muted);text-align:center;margin:auto 0">No messages in this conversation yet.</p>';
+    return;
+  }
+
+  const isSenderInThread = getThreadSenderId(data) === currentUser.uid;
+  const partnerFallback = isSenderInThread ? getThreadRecipientName(data) : getThreadSenderName(data);
+
+  box.innerHTML = msgs.map(m => {
+    const isMe = m.senderId === currentUser.uid;
+    const timeStr = esc(formatChatTime(m.createdAt));
+    const senderLabel = isMe ? 'You' : esc(m.senderName || partnerFallback || 'User');
+    return `<div class="chat-msg-wrap ${isMe ? 'me' : 'them'}">
+      <div class="${isMe ? 'chat-bubble-me' : 'chat-bubble-them'}">${esc(m.text || '')}</div>
+      <span class="chat-meta">${senderLabel}${timeStr ? ` · ${timeStr}` : ''}</span>
+    </div>`;
+  }).join('');
+
+  box.scrollTop = box.scrollHeight;
+}
+
+function openChatThread(requestId){
+  if (!currentUser || !requestId) return;
+
+  if (unsubscribeThread){
+    unsubscribeThread();
+    unsubscribeThread = null;
+  }
+
+  activeChatId = requestId;
+  const cached = chatThreadsMap.get(requestId);
+  const initialTitle = cached
+    ? (getThreadSenderId(cached) === currentUser.uid ? getThreadRecipientName(cached) : getThreadSenderName(cached))
+    : 'Chat';
+  const initialSub = cached ? `Regarding ${getThreadContextName(cached)}` : '';
+
+  $('#chatThreadTitle').textContent = initialTitle;
+  $('#chatThreadSub').textContent = initialSub;
+  $('#chatListView').hidden = true;
+  $('#chatThreadView').hidden = false;
+  $('#chatMessages').innerHTML = '<p style="color:var(--muted);text-align:center;margin:auto 0">Loading messages...</p>';
+  $('#chatMessageInput').value = '';
+  $('#chatMessageInput').focus();
+
+  unsubscribeThread = onSnapshot(
+    doc(db, 'requests', requestId),
+    async (snap) => {
+      if (!snap.exists()){
+        toast('Conversation not found.');
+        showChatListView();
+        return;
+      }
+      const data = { id: snap.id, ...snap.data() };
+      activeChatDoc = data;
+
+      const isSenderInThread = getThreadSenderId(data) === currentUser.uid;
+      const partnerName = isSenderInThread ? getThreadRecipientName(data) : getThreadSenderName(data);
+      $('#chatThreadTitle').textContent = partnerName;
+      $('#chatThreadSub').textContent = `Regarding ${getThreadContextName(data)}`;
+
+      renderChatMessages(data);
+
+      const selfReadField = isSenderInThread ? 'isReadBySender' : 'isReadByRecipient';
+      if (data[selfReadField] === false){
+        try {
+          await updateDoc(doc(db, 'requests', requestId), { [selfReadField]: true });
+        } catch (_) {}
+      }
+    },
+    (err) => {
+      toast(err.message || 'Failed to load chat messages.');
+    }
+  );
+}
+
+$('#inboxList').addEventListener('click', e => {
+  const itemBtn = e.target.closest('[data-chat-id]');
+  if (!itemBtn) return;
+  openChatThread(itemBtn.dataset.chatId);
+});
+
+$('#chatBackBtn').addEventListener('click', showChatListView);
+
+$('#chatSendForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!currentUser || !activeChatId || !activeChatDoc) return;
+
+  const input = $('#chatMessageInput');
+  const text = input.value.trim();
+  if (!text){
+    input.focus();
+    return;
+  }
+
+  const sendBtn = $('#chatSendBtn');
+  sendBtn.disabled = true;
+
+  const isSenderInThread = getThreadSenderId(activeChatDoc) === currentUser.uid;
+  const selfReadField = isSenderInThread ? 'isReadBySender' : 'isReadByRecipient';
+  const otherReadField = isSenderInThread ? 'isReadByRecipient' : 'isReadBySender';
+
+  try {
+    input.value = '';
+    await updateDoc(doc(db, 'requests', activeChatId), {
+      messages: arrayUnion({
+        senderId: currentUser.uid,
+        senderName: currentUser.displayName || 'User',
+        text,
+        createdAt: Timestamp.now()
+      }),
+      updatedAt: serverTimestamp(),
+      [selfReadField]: true,
+      [otherReadField]: false
+    });
+    input.focus();
+  } catch (err) {
+    input.value = text;
+    toast(err.message || 'Failed to send message.');
+  } finally {
+    sendBtn.disabled = false;
+  }
+});
+
+$('#inboxBtn').addEventListener('click', () => {
+  openInboxModal();
+});
+
 /* ============ BOOTSTRAP ============ */
 renderAuthArea(null);
 renderAllViews();
@@ -1376,6 +1969,8 @@ try {
   onAuthStateChanged(auth, (user) => {
     currentUser = user;
     renderAuthArea(user);
+    $('#inboxBtn').style.display = user ? 'inline-flex' : 'none';
+    subscribeChats();
   });
 
   subscribeCollections();
