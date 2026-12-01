@@ -26,7 +26,7 @@ body{
 h1,h2,h3{font-family:'Manrope','DM Sans',sans-serif;margin:0;letter-spacing:-.02em;line-height:1.15}
 p{margin:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-input,select{font:inherit;font-size:16px}
+input,select,textarea{font:inherit;font-size:16px}
 svg{display:block}
 :focus-visible{outline:2px solid var(--purple);outline-offset:2px;border-radius:10px}
 
@@ -42,15 +42,29 @@ svg{display:block}
   height:58px;display:flex;align-items:center;justify-content:space-between;
   gap:10px;max-width:880px;margin:0 auto;padding:0 16px;
 }
-.brand{display:flex;align-items:center;gap:8px;font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;letter-spacing:-.03em}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;letter-spacing:-.03em;flex:none}
 .brand .mark{width:28px;height:28px;border-radius:9px;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:14px}
 .brand i{font-style:normal;color:var(--purple)}
 .topnav{display:none;gap:4px}
 .topnav button{padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px;color:#5d6a7e;transition:.15s}
 .topnav button.active{background:var(--purple-soft);color:var(--purple)}
+.topbar-actions{display:flex;align-items:center;gap:8px;min-width:0}
 .lang{
   border:1px solid var(--line);background:#fff;border-radius:999px;
-  padding:8px 10px;font-size:13px;font-weight:600;color:#4a5768;max-width:124px;
+  padding:8px 10px;font-size:13px;font-weight:600;color:#4a5768;max-width:106px;
+}
+.auth-area{display:flex;align-items:center;gap:7px;flex:none}
+.auth-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--ink);
+  transition:.15s;white-space:nowrap;
+}
+.auth-btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.auth-btn:active{transform:scale(.96)}
+.auth-avatar{
+  width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;
+  border:1px solid var(--line);background:var(--purple-soft);color:var(--purple);
+  display:grid;place-items:center;font-weight:800;font-size:13px;
 }
 
 main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
@@ -103,6 +117,7 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
   display:grid;place-items:center;font-size:19px;transition:.15s;
 }
 .send:active{transform:scale(.94)}
+.send:disabled{opacity:.6;cursor:not-allowed}
 
 .chips{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -189,17 +204,38 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 .cover.rose{background:linear-gradient(120deg,#ffe0e9,#f0e2ff)}
 .card-title{font-size:14.5px;font-weight:700}
 .card-sub{font-size:12px;color:var(--muted);margin-top:-6px}
+.card-link{
+  display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;
+  color:var(--purple);text-decoration:none;align-self:flex-start;padding:2px 0;
+}
+.card-link:hover{text-decoration:underline}
+.card-actions{display:grid;gap:8px;margin-top:auto}
+
+/* loading skeleton */
+.skeleton{
+  background:linear-gradient(90deg,#edf0f7 25%,#f7f8fc 50%,#edf0f7 75%);
+  background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:10px;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skeleton-card{min-height:186px;justify-content:space-between}
+.skeleton-line{height:14px;width:70%}
+.skeleton-line.sm{height:11px;width:45%}
+.skeleton-line.full{width:100%}
+.loading-note{font-size:12.5px;color:var(--muted);font-weight:600}
 
 /* buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   border-radius:12px;padding:11px 16px;font-weight:700;font-size:13.5px;
-  transition:.15s;min-height:44px;
+  transition:.15s;min-height:44px;text-decoration:none;
 }
 .btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .btn.soft{background:var(--purple-soft);color:var(--purple)}
 .btn.dark{background:var(--navy);color:#fff}
+.btn.primary{background:var(--purple);color:#fff}
 .btn.full{width:100%}
+.google-btn{gap:10px}
 
 /* ============ PAGES ============ */
 .page{display:none}
@@ -221,6 +257,21 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 .panel h2{font-size:16.5px;font-weight:800}
 .panel p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
 .panel .ask{margin-top:14px;background:#f7f8fc;box-shadow:none;border:1px solid var(--line)}
+
+/* multi-field panel forms */
+.form-stack{display:grid;gap:12px;margin-top:14px}
+.field-row{display:grid;gap:12px}
+.field-group{display:flex;flex-direction:column;gap:5px}
+.field-label{font-size:12px;font-weight:700;color:var(--ink)}
+.panel .ask.field-box{
+  margin-top:0;padding:4px 6px;border-radius:14px;
+}
+.panel .ask.field-box input,
+.panel .ask.field-box textarea{
+  width:100%;min-width:0;border:0;background:none;padding:10px 10px;
+  outline:none;color:var(--ink);border-radius:10px;resize:vertical;
+}
+.panel .ask.field-box textarea::placeholder{color:#98a2b3}
 
 .steps{display:grid;gap:10px;margin-top:16px}
 .step{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
@@ -267,18 +318,21 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 .sheet h3{font-size:18px;font-weight:800}
 .sheet p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:8px}
 .sheet .btn{margin-top:18px}
+.sheet .btn + .btn{margin-top:10px}
 
 .footer{text-align:center;font-size:11.5px;color:#98a2b3;padding:26px 16px 8px}
 
 /* ============ DESKTOP ============ */
 @media(min-width:760px){
   .topnav{display:flex}
+  .lang{max-width:124px}
   .hero{padding:36px 32px 30px;border-radius:30px}
   .chips{margin-left:0;margin-right:0;padding-left:0;padding-right:0;flex-wrap:wrap;overflow:visible}
   .paths{grid-template-columns:repeat(4,1fr)}
   .rail{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0;gap:14px}
   .rail>*{flex:none}
   .stack{grid-template-columns:repeat(2,1fr)}
+  .field-row{grid-template-columns:1fr 1fr}
   .tabbar{display:none}
   main{padding-bottom:40px}
   .toast{bottom:24px}
@@ -306,12 +360,17 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
       <button data-nav="build">Build</button>
       <button data-nav="grow">Grow</button>
     </nav>
-    <select class="lang" id="language" aria-label="Voice language">
-      <option value="en-IN">English</option>
-      <option value="ml-IN">മലയാളം</option>
-      <option value="hi-IN">हिन्दी</option>
-      <option value="ta-IN">தமிழ்</option>
-    </select>
+    <div class="topbar-actions">
+      <select class="lang" id="language" aria-label="Voice language">
+        <option value="en-IN">English</option>
+        <option value="ml-IN">മലയാളം</option>
+        <option value="hi-IN">हिन्दी</option>
+        <option value="ta-IN">தமிழ்</option>
+      </select>
+      <div class="auth-area" id="authArea">
+        <button class="auth-btn primary" id="signInBtn" type="button">Sign In</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -366,7 +425,7 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
     <div class="sec-head"><h2>Ideas looking for teammates</h2><button class="link" data-nav="build">See all</button></div>
     <div class="rail" id="homeProjects"></div>
 
-    <p class="footer">VoiceBridge · Prototype concept only · No live matching or payments connected</p>
+    <p class="footer">VoiceBridge · Powered by Firebase · Live community directory</p>
   </section>
 
   <!-- ================= LEARN ================= -->
@@ -384,7 +443,7 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
     </div>
 
     <div class="stack" id="mentorGrid"></div>
-    <p class="footer">Sample profiles for demonstration</p>
+    <p class="footer">Community mentor profiles</p>
   </section>
 
   <!-- ================= EARN ================= -->
@@ -400,14 +459,39 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
     </div>
 
     <div class="panel">
-      <h2>Start a demo mentor profile</h2>
-      <p>Verification and payments are preview-only in this prototype.</p>
-      <form class="ask" id="skillForm">
-        <input id="skillInput" type="text" placeholder="Your skill (e.g. Graphic design)" autocomplete="off" aria-label="Your skill">
-        <button class="send" type="submit" aria-label="Create demo profile">→</button>
+      <h2>Create your mentor profile</h2>
+      <p>Complete your profile and share proof of your work so learners can trust and book with you.</p>
+      <form class="form-stack" id="skillForm" novalidate>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="skillInput">Skill / Field *</label>
+            <div class="ask field-box">
+              <input id="skillInput" type="text" placeholder="e.g. Graphic design" autocomplete="off" required>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="mentorLocationInput">Location / College *</label>
+            <div class="ask field-box">
+              <input id="mentorLocationInput" type="text" placeholder="e.g. Kochi" autocomplete="off" required>
+            </div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="mentorPortfolioInput">Proof / Portfolio Link *</label>
+          <div class="ask field-box">
+            <input id="mentorPortfolioInput" type="url" placeholder="e.g. https://behance.net/yourname or GitHub URL" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="mentorQuoteInput">Short Bio / Quote *</label>
+          <div class="ask field-box">
+            <textarea id="mentorQuoteInput" rows="2" placeholder="e.g. I make design easy to understand." required></textarea>
+          </div>
+        </div>
+        <button class="btn primary full" id="skillSubmitBtn" type="submit">Publish mentor profile →</button>
       </form>
     </div>
-    <p class="footer">Prototype only — no real payments are processed</p>
+    <p class="footer">Sign in required to publish mentor profiles</p>
   </section>
 
   <!-- ================= BUILD ================= -->
@@ -421,13 +505,38 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 
     <div class="panel">
       <h2>Submit a project</h2>
-      <p>A future version could verify software projects through GitHub history and contributions.</p>
-      <form class="ask" id="projectForm">
-        <input id="projectInput" type="text" placeholder="Project name" autocomplete="off" aria-label="Project name">
-        <button class="send" type="submit" aria-label="Preview submission">→</button>
+      <p>Share what you’re building, your tech stack, and a repository link so teammates can jump in.</p>
+      <form class="form-stack" id="projectForm" novalidate>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="projectInput">Project Name *</label>
+            <div class="ask field-box">
+              <input id="projectInput" type="text" placeholder="e.g. Campus AI Assistant" autocomplete="off" required>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="projectTagsInput">Tech Stack / Tags *</label>
+            <div class="ask field-box">
+              <input id="projectTagsInput" type="text" placeholder="e.g. Python, Web, Design" autocomplete="off" required>
+            </div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="projectDescInput">Short Description *</label>
+          <div class="ask field-box">
+            <textarea id="projectDescInput" rows="2" placeholder="Describe your idea and what teammates you're looking for" required></textarea>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="projectRepoInput">GitHub / Repository Link *</label>
+          <div class="ask field-box">
+            <input id="projectRepoInput" type="url" placeholder="e.g. https://github.com/username/project" autocomplete="off" required>
+          </div>
+        </div>
+        <button class="btn primary full" id="projectSubmitBtn" type="submit">Submit project →</button>
       </form>
     </div>
-    <p class="footer">Demo listings only</p>
+    <p class="footer">Community project listings</p>
   </section>
 
   <!-- ================= GROW ================= -->
@@ -438,7 +547,7 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 
     <div class="sec-head"><h2>Opportunity board</h2></div>
     <div class="stack" id="oppGrid"></div>
-    <p class="footer">Sample opportunities for the prototype</p>
+    <p class="footer">Live opportunities board</p>
   </section>
 
 </div>
@@ -471,16 +580,110 @@ main{padding:14px 0 calc(var(--tab-h) + 34px + env(safe-area-inset-bottom))}
 
 <div class="backdrop" id="backdrop">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <h3 id="sheetTitle">Demo</h3>
+    <h3 id="sheetTitle">Details</h3>
     <p id="sheetBody"></p>
+    <a class="btn soft full" id="sheetLink" target="_blank" rel="noopener noreferrer" hidden></a>
     <button class="btn dark full" id="sheetClose">Got it</button>
   </div>
 </div>
 
-<script>
+<div class="backdrop" id="authBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <h3 id="authTitle">Sign in to VoiceBridge</h3>
+    <p id="authBody">Sign in with Google to publish a mentor profile or submit a project to the community.</p>
+    <button class="btn dark full google-btn" id="googleSignInBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.8-5.4 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.3 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/>
+        <path fill="#34A853" d="M3.5 7.4l3.2 2.3C7.6 7.6 9.6 6 12 6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.3 14.6 2.4 12 2.4 8.3 2.4 5.1 4.5 3.5 7.4z"/>
+        <path fill="#FBBC05" d="M12 21.6c2.5 0 4.7-.8 6.3-2.3l-2.9-2.4c-.8.5-1.9.9-3.4.9-3.8 0-5.1-2.5-5.4-3.7l-3.2 2.5C5 19.5 8.2 21.6 12 21.6z"/>
+        <path fill="#4285F4" d="M21.2 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.4-1.1 2.4-2 3.1l2.9 2.4c1.7-1.6 2.9-3.9 2.9-7.8z"/>
+      </svg>
+      <span>Continue with Google</span>
+    </button>
+    <button class="btn soft full" id="authCancelBtn" type="button">Cancel</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  onSnapshot,
+  addDoc,
+  serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+/* ============ FIREBASE CONFIG & INIT ============ */
+const firebaseConfig = {
+  apiKey: "AIzaSyB_el86lDh0QkHftV6k26P_U_OnIKxPnSw",
+  authDomain: "voicebridge-d681b.firebaseapp.com",
+  projectId: "voicebridge-d681b",
+  storageBucket: "voicebridge-d681b.firebasestorage.app",
+  messagingSenderId: "1060011516751",
+  appId: "1:1060011516751:web:42cd4943ea0aef37079b3a"
+};
+
+let app;
+let auth;
+let db;
+let googleProvider;
+
 /* ============ HELPERS ============ */
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+const ALLOWED_AV_TINTS = ['lav', 'peach', 'mint', 'sky', 'rose', 'violet'];
+const ALLOWED_COVER_TINTS = ['', 'warm', 'cool', 'rose'];
+const PROJECT_EMOJIS = ['🚀', '🤖', '🌱', '🩺', '🔁', '⏱️', '💡', '🧩'];
+
+function esc(str){
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeUrl(raw){
+  const trimmed = String(raw || '').trim();
+  if (!trimmed) return '';
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) return '';
+  const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const parsed = new URL(candidate);
+    if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.hostname.includes('.')){
+      return parsed.href;
+    }
+  } catch (_) {}
+  return '';
+}
+
+function getInitials(name){
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return 'VB';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function inferMentorCats(skill){
+  const s = skill.toLowerCase();
+  const cats = [];
+  if (/\b(python|code|coding|web|html|css|js|javascript|typescript|java|react|node|program|dev|software|app)\b/.test(s)) cats.push('programming');
+  if (/\b(design|ui|ux|figma|graphic|art|brand|canva|illustrator|photoshop)\b/.test(s)) cats.push('design');
+  if (/\b(data|ai|ml|sql|analytics|machine learning|llm|pandas|statistics)\b/.test(s)) cats.push('data');
+  if (/\b(speak|speaking|communicat|writing|write|english|present|pitch|debate|language)\b/.test(s)) cats.push('communication');
+  return cats;
+}
 
 let toastTimer;
 function toast(msg){
@@ -488,12 +691,22 @@ function toast(msg){
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
-function openSheet(title, body, cta){
+function openSheet(title, body, cta, linkUrl, linkLabel){
   $('#sheetTitle').textContent = title;
   $('#sheetBody').textContent = body;
+  const linkEl = $('#sheetLink');
+  const verifiedUrl = safeUrl(linkUrl);
+  if (verifiedUrl && linkLabel){
+    linkEl.href = verifiedUrl;
+    linkEl.textContent = linkLabel;
+    linkEl.hidden = false;
+  } else {
+    linkEl.removeAttribute('href');
+    linkEl.hidden = true;
+  }
   $('#sheetClose').textContent = cta || 'Got it';
   $('#backdrop').classList.add('show');
   document.body.style.overflow = 'hidden';
@@ -504,89 +717,233 @@ function closeSheet(){
 }
 $('#sheetClose').addEventListener('click', closeSheet);
 $('#backdrop').addEventListener('click', e => { if (e.target.id === 'backdrop') closeSheet(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
-/* ============ DATA ============ */
-const MENTORS = [
-  { name:'Ananya S.', initials:'AS', tint:'lav', meta:'Python · Kochi', cats:['programming'],
-    tags:['Python','Beginner friendly'],
-    quote:'I make programming feel less intimidating, one small project at a time.' },
-  { name:'Rahul K.', initials:'RK', tint:'peach', meta:'UI / UX design · Bengaluru', cats:['design'],
-    tags:['Figma','UI design'],
-    quote:'Let’s turn your rough ideas into clear, thoughtful interfaces.' },
-  { name:'Meera F.', initials:'MF', tint:'mint', meta:'Data science · Chennai', cats:['data'],
-    tags:['SQL','Data & AI'],
-    quote:'Learn to ask better questions with data and build useful dashboards.' },
-  { name:'Arjun P.', initials:'AP', tint:'sky', meta:'Public speaking · Kozhikode', cats:['communication'],
-    tags:['Speaking','Confidence'],
-    quote:'Build confidence with presentations and clear, simple communication.' },
-  { name:'Nisha R.', initials:'NR', tint:'rose', meta:'Web development · Thrissur', cats:['programming'],
-    tags:['Web','HTML & CSS'],
-    quote:'Build your first responsive website — step by step, no jargon.' },
-  { name:'Dev M.', initials:'DM', tint:'violet', meta:'Machine learning · Hyderabad', cats:['data'],
-    tags:['ML','Data & AI'],
-    quote:'Understand ML concepts by working through small, real datasets.' }
-];
+function openAuthModal(){
+  $('#authBackdrop').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeAuthModal(){
+  $('#authBackdrop').classList.remove('show');
+  document.body.style.overflow = '';
+}
+$('#authCancelBtn').addEventListener('click', () => {
+  pendingFormAction = null;
+  closeAuthModal();
+});
+$('#authBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'authBackdrop') {
+    pendingFormAction = null;
+    closeAuthModal();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeSheet();
+    pendingFormAction = null;
+    closeAuthModal();
+  }
+});
 
-const PROJECTS = [
-  { name:'Campus AI Assistant', meta:'AI / Education · 2 teammates wanted', emoji:'🤖', tint:'',
-    desc:'A student-built assistant that answers common campus questions.', tags:['Python','LLM'] },
-  { name:'GreenSteps', meta:'Sustainability · 1 teammate wanted', emoji:'🌱', tint:'warm',
-    desc:'A simple platform helping student communities track greener habits.', tags:['Web','Design'] },
-  { name:'CareConnect', meta:'HealthTech · 3 teammates wanted', emoji:'🩺', tint:'cool',
-    desc:'Exploring a clearer way to find trusted local health information.', tags:['Research','UX'] },
-  { name:'SkillSwap', meta:'Community · 2 teammates wanted', emoji:'🔁', tint:'rose',
-    desc:'A peer-to-peer space for students to exchange practical skills.', tags:['Community','Web'] },
-  { name:'StudySprint', meta:'Productivity · 1 teammate wanted', emoji:'⏱️', tint:'',
-    desc:'A collaborative study room for focused group learning sessions.', tags:['Product','Design'] }
-];
+/* ============ STATE ============ */
+let mentors = [];
+let projects = [];
+let opportunities = [];
+let loadingState = { mentors: true, projects: true, opportunities: true };
+let activeFilter = 'all';
+let currentUser = null;
+let pendingFormAction = null;
+let lastSearchQuery = '';
 
-const OPPS = [
-  { name:'Student Innovation Sprint', meta:'Online · Open to student teams', emoji:'💡', tint:'',
-    desc:'Turn a campus problem into a working prototype with a small team.', tags:['Build'] },
-  { name:'Design Portfolio Circle', meta:'Community · Beginner friendly', emoji:'🎨', tint:'warm',
-    desc:'Share your work, get feedback and learn from other designers.', tags:['Learn'] },
-  { name:'Research Buddy Network', meta:'Cross-college · Collaboration', emoji:'🔬', tint:'cool',
-    desc:'Find peers curious about the same research questions as you.', tags:['Connect'] }
-];
+/* ============ AUTHENTICATION ============ */
+function renderAuthArea(user){
+  const area = $('#authArea');
+  if (!user){
+    area.innerHTML = `<button class="auth-btn primary" id="signInBtn" type="button">Sign In</button>`;
+    $('#signInBtn').addEventListener('click', openAuthModal);
+    return;
+  }
+  const initial = esc((user.displayName || user.email || 'U').trim().charAt(0).toUpperCase());
+  const avatarHTML = user.photoURL
+    ? `<img class="auth-avatar" src="${esc(user.photoURL)}" alt="${esc(user.displayName || 'User')}" referrerpolicy="no-referrer">`
+    : `<span class="auth-avatar" aria-hidden="true">${initial}</span>`;
+
+  area.innerHTML = `
+    ${avatarHTML}
+    <button class="auth-btn" id="signOutBtn" type="button">Sign Out</button>
+  `;
+
+  const img = area.querySelector('img.auth-avatar');
+  if (img){
+    img.addEventListener('error', () => {
+      const span = document.createElement('span');
+      span.className = 'auth-avatar';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = initial;
+      img.replaceWith(span);
+    });
+  }
+
+  $('#signOutBtn').addEventListener('click', async () => {
+    try {
+      await signOut(auth);
+      toast('Signed out.');
+    } catch (err) {
+      toast(err.message || 'Could not sign out.');
+    }
+  });
+}
+
+async function triggerGooglePopup(){
+  if (!auth || !googleProvider){
+    toast('Firebase Authentication is not initialized.');
+    return null;
+  }
+  const result = await signInWithPopup(auth, googleProvider);
+  currentUser = result.user;
+  renderAuthArea(currentUser);
+  toast(`Welcome, ${result.user.displayName || 'User'}!`);
+  return result.user;
+}
+
+async function handleGoogleSignIn(){
+  const btn = $('#googleSignInBtn');
+  btn.disabled = true;
+  try {
+    await triggerGooglePopup();
+    closeAuthModal();
+    if (typeof pendingFormAction === 'function'){
+      const action = pendingFormAction;
+      pendingFormAction = null;
+      await action();
+    }
+  } catch (err) {
+    toast(err.message || 'Google sign-in failed.');
+  } finally {
+    btn.disabled = false;
+  }
+}
+$('#googleSignInBtn').addEventListener('click', handleGoogleSignIn);
 
 /* ============ RENDERERS ============ */
+function skeletonCards(count){
+  return Array.from({ length: count }, () => `
+    <article class="card skeleton-card" aria-busy="true" aria-label="Loading">
+      <div class="card-top">
+        <span class="av skeleton"></span>
+        <span style="flex:1;display:grid;gap:6px">
+          <span class="skeleton skeleton-line"></span>
+          <span class="skeleton skeleton-line sm"></span>
+        </span>
+      </div>
+      <span class="skeleton skeleton-line full"></span>
+      <span class="skeleton skeleton-line" style="width:85%"></span>
+      <span class="loading-note">Loading...</span>
+    </article>
+  `).join('');
+}
+
 function mentorCard(m){
+  const name = m.name || 'Student Mentor';
+  const initials = m.initials || getInitials(name);
+  const tint = ALLOWED_AV_TINTS.includes(m.tint) ? m.tint : 'lav';
+  const meta = m.meta || 'Peer Mentor';
+  const tags = Array.isArray(m.tags) ? m.tags : [];
+  const quote = m.quote || '';
+  const proofUrl = safeUrl(m.portfolioLink);
+
   return `<article class="card">
     <div class="card-top">
-      <span class="av ${m.tint}">${m.initials}</span>
-      <span class="card-id"><strong>${m.name}</strong><small>${m.meta}</small></span>
+      <span class="av ${tint}">${esc(initials)}</span>
+      <span class="card-id"><strong>${esc(name)}</strong><small>${esc(meta)}</small></span>
     </div>
-    <div class="tags">${m.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-    <p class="quote">“${m.quote}”</p>
-    <button class="btn soft full" data-profile="${m.name}" data-kind="mentor">View profile</button>
+    <div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    ${quote ? `<p class="quote">“${esc(quote)}”</p>` : ''}
+    ${proofUrl ? `<a class="card-link" href="${esc(proofUrl)}" target="_blank" rel="noopener noreferrer">View Proof ↗</a>` : ''}
+    <div class="card-actions">
+      <button class="btn soft full" data-profile="${esc(name)}" data-id="${esc(m.id)}" data-kind="mentor">View profile</button>
+    </div>
   </article>`;
 }
 
-function projectCard(p){
+function projectCard(p, kind = 'project'){
+  const name = p.name || 'Untitled';
+  const meta = p.meta || '';
+  const emoji = p.emoji || '🚀';
+  const tint = ALLOWED_COVER_TINTS.includes(p.tint) ? p.tint : '';
+  const desc = p.desc || '';
+  const tags = Array.isArray(p.tags) ? p.tags : [];
+  const repoUrl = safeUrl(p.repoLink);
+  const label = kind === 'opportunity' ? 'View opportunity' : 'View project';
+
   return `<article class="card">
-    <div class="cover ${p.tint}">${p.emoji}</div>
-    <strong class="card-title">${p.name}</strong>
-    <small class="card-sub">${p.meta}</small>
-    <p class="quote">${p.desc}</p>
-    <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-    <button class="btn soft full" data-profile="${p.name}" data-kind="project">View project</button>
+    <div class="cover ${tint}">${esc(emoji)}</div>
+    <strong class="card-title">${esc(name)}</strong>
+    <small class="card-sub">${esc(meta)}</small>
+    ${desc ? `<p class="quote">${esc(desc)}</p>` : ''}
+    <div class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    ${repoUrl ? `<a class="card-link" href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer">View Repository ↗</a>` : ''}
+    <div class="card-actions">
+      <button class="btn soft full" data-profile="${esc(name)}" data-id="${esc(p.id)}" data-kind="${kind}">${label}</button>
+    </div>
   </article>`;
 }
 
-/* home rails */
-$('#homeMentors').innerHTML  = MENTORS.slice(0, 4).map(mentorCard).join('');
-$('#homeProjects').innerHTML = PROJECTS.slice(0, 3).map(projectCard).join('');
+function renderHomeRails(){
+  $('#homeMentors').innerHTML = loadingState.mentors
+    ? skeletonCards(3)
+    : mentors.length
+      ? mentors.slice(0, 4).map(mentorCard).join('')
+      : '<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">No mentors yet. Share a skill in Earn to be the first!</div>';
 
-/* learn page */
-let activeFilter = 'all';
+  $('#homeProjects').innerHTML = loadingState.projects
+    ? skeletonCards(3)
+    : projects.length
+      ? projects.slice(0, 3).map(p => projectCard(p, 'project')).join('')
+      : '<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">No projects yet. Submit an idea in Build!</div>';
+}
+
 function renderMentors(){
-  const list = activeFilter === 'all' ? MENTORS : MENTORS.filter(m => m.cats.includes(activeFilter));
+  if (loadingState.mentors){
+    $('#mentorGrid').innerHTML = skeletonCards(3);
+    return;
+  }
+  const list = activeFilter === 'all'
+    ? mentors
+    : mentors.filter(m => Array.isArray(m.cats) && m.cats.includes(activeFilter));
   $('#mentorGrid').innerHTML = list.length
     ? list.map(mentorCard).join('')
-    : '<div class="panel" style="text-align:center;color:var(--muted)">No sample mentors in this category yet.</div>';
+    : '<div class="panel" style="text-align:center;color:var(--muted)">No mentors in this category yet.</div>';
 }
-renderMentors();
+
+function renderProjects(){
+  if (loadingState.projects){
+    $('#projectGrid').innerHTML = skeletonCards(3);
+    return;
+  }
+  $('#projectGrid').innerHTML = projects.length
+    ? projects.map(p => projectCard(p, 'project')).join('')
+    : '<div class="panel" style="text-align:center;color:var(--muted)">No community projects yet. Be the first to submit one below!</div>';
+}
+
+function renderOpportunities(){
+  if (loadingState.opportunities){
+    $('#oppGrid').innerHTML = skeletonCards(3);
+    return;
+  }
+  $('#oppGrid').innerHTML = opportunities.length
+    ? opportunities.map(o => projectCard(o, 'opportunity')).join('')
+    : '<div class="panel" style="text-align:center;color:var(--muted)">No opportunities posted yet.</div>';
+}
+
+function renderAllViews(){
+  renderHomeRails();
+  renderMentors();
+  renderProjects();
+  renderOpportunities();
+  if (!$('#results').hidden && lastSearchQuery){
+    renderResults(classify(lastSearchQuery), lastSearchQuery, false);
+  }
+}
 
 $$('#mentorFilters button').forEach(btn => btn.addEventListener('click', () => {
   $$('#mentorFilters button').forEach(b => b.classList.remove('selected'));
@@ -595,21 +952,32 @@ $$('#mentorFilters button').forEach(btn => btn.addEventListener('click', () => {
   renderMentors();
 }));
 
-/* build + grow pages */
-$('#projectGrid').innerHTML = PROJECTS.map(projectCard).join('');
-$('#oppGrid').innerHTML     = OPPS.map(projectCard).join('');
-
 /* profile sheet (event delegation) */
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-profile]');
   if (!el) return;
-  const isMentor = el.dataset.kind === 'mentor';
-  openSheet(
-    el.dataset.profile,
-    isMentor
-      ? 'This is a sample peer-mentor profile. In the real product this opens verified skills, reviews and a safe in-platform way to book a session.'
-      : 'This is a sample project listing. In the real product this opens the description, team details, repository links and a way to request to join.'
-  );
+  const kind = el.dataset.kind;
+  const id = el.dataset.id;
+
+  if (kind === 'mentor'){
+    const m = mentors.find(item => item.id === id);
+    const body = m
+      ? `${m.meta || 'Peer Mentor'}${m.quote ? ` — “${m.quote}”` : ''}${Array.isArray(m.tags) && m.tags.length ? ` Skills: ${m.tags.join(', ')}.` : ''}`
+      : 'Peer mentor profile on VoiceBridge.';
+    openSheet(el.dataset.profile, body, 'Got it', m?.portfolioLink, 'View Proof ↗');
+  } else if (kind === 'project'){
+    const p = projects.find(item => item.id === id);
+    const body = p
+      ? `${p.meta || 'Community project'}${p.desc ? ` — ${p.desc}` : ''}${Array.isArray(p.tags) && p.tags.length ? ` Tags: ${p.tags.join(', ')}.` : ''}`
+      : 'Community project on VoiceBridge.';
+    openSheet(el.dataset.profile, body, 'Got it', p?.repoLink, 'View Repository ↗');
+  } else {
+    const o = opportunities.find(item => item.id === id);
+    const body = o
+      ? `${o.meta || 'Opportunity'}${o.desc ? ` — ${o.desc}` : ''}`
+      : 'Opportunity listing on VoiceBridge.';
+    openSheet(el.dataset.profile, body);
+  }
 });
 
 /* ============ NAVIGATION ============ */
@@ -645,8 +1013,8 @@ function keywordFilter(items, q, getText){
 
 function rowHTML(avatar, avatarClass, title, sub){
   return `<div class="row">
-    <span class="av ${avatarClass}">${avatar}</span>
-    <span class="row-txt"><strong>${title}</strong><small>${sub}</small></span>
+    <span class="av ${avatarClass}">${esc(avatar)}</span>
+    <span class="row-txt"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span>
     <span class="row-go">→</span>
   </div>`;
 }
@@ -662,22 +1030,45 @@ const RESULT_META = {
            note:'Ways to take your work beyond your own campus.' }
 };
 
-function renderResults(cat, query){
+function renderResults(cat, query, shouldScroll = true){
   const meta = RESULT_META[cat];
   let rows = '';
 
   if (cat === 'learn'){
-    const list = keywordFilter(MENTORS, query,
-      m => `${m.name} ${m.meta} ${m.tags.join(' ')}`).slice(0, 3);
-    rows = list.map(m => rowHTML(m.initials, m.tint, m.name, m.meta)).join('');
+    if (loadingState.mentors){
+      rows = rowHTML('…', 'lav', 'Loading mentors...', 'Fetching live profiles from Firestore');
+    } else if (!mentors.length){
+      rows = rowHTML('!', 'lav', 'No mentors listed yet', 'Be the first to share a skill in Earn');
+    } else {
+      const list = keywordFilter(mentors, query,
+        m => `${m.name || ''} ${m.meta || ''} ${m.quote || ''} ${(m.tags || []).join(' ')}`).slice(0, 3);
+      rows = list.map(m => rowHTML(
+        m.initials || getInitials(m.name),
+        ALLOWED_AV_TINTS.includes(m.tint) ? m.tint : 'lav',
+        m.name || 'Student Mentor',
+        m.meta || 'Peer Mentor'
+      )).join('');
+    }
   } else if (cat === 'build'){
-    const list = keywordFilter(PROJECTS, query,
-      p => `${p.name} ${p.meta} ${p.desc} ${p.tags.join(' ')}`).slice(0, 3);
-    rows = list.map(p => rowHTML(p.emoji, 'sky', p.name, p.meta)).join('');
+    if (loadingState.projects){
+      rows = rowHTML('…', 'sky', 'Loading projects...', 'Fetching live projects from Firestore');
+    } else if (!projects.length){
+      rows = rowHTML('!', 'sky', 'No projects listed yet', 'Submit an idea in Build to get started');
+    } else {
+      const list = keywordFilter(projects, query,
+        p => `${p.name || ''} ${p.meta || ''} ${p.desc || ''} ${(p.tags || []).join(' ')}`).slice(0, 3);
+      rows = list.map(p => rowHTML(p.emoji || '🚀', 'sky', p.name || 'Untitled Project', p.meta || 'Community project')).join('');
+    }
   } else if (cat === 'grow'){
-    const list = keywordFilter(OPPS, query,
-      o => `${o.name} ${o.meta} ${o.desc}`).slice(0, 3);
-    rows = list.map(o => rowHTML(o.emoji, 'mint', o.name, o.meta)).join('');
+    if (loadingState.opportunities){
+      rows = rowHTML('…', 'mint', 'Loading opportunities...', 'Fetching live opportunities from Firestore');
+    } else if (!opportunities.length){
+      rows = rowHTML('!', 'mint', 'No opportunities listed yet', 'Check back soon for new listings');
+    } else {
+      const list = keywordFilter(opportunities, query,
+        o => `${o.name || ''} ${o.meta || ''} ${o.desc || ''} ${(o.tags || []).join(' ')}`).slice(0, 3);
+      rows = list.map(o => rowHTML(o.emoji || '💡', 'mint', o.name || 'Opportunity', o.meta || '')).join('');
+    }
   } else {
     rows =
       rowHTML('1', 'lav', 'Create your profile', 'Add the skills you can teach') +
@@ -688,18 +1079,20 @@ function renderResults(cat, query){
   $('#results').hidden = false;
   $('#results').innerHTML = `
     <div class="results">
-      <div class="results-head"><span class="tick">✓</span><strong>${meta.title}</strong></div>
-      <p class="note">${meta.note}</p>
+      <div class="results-head"><span class="tick">✓</span><strong>${esc(meta.title)}</strong></div>
+      <p class="note">${esc(meta.note)}</p>
       ${rows}
-      <button class="btn dark full" style="margin-top:14px" data-nav="${meta.page}">${meta.cta} →</button>
+      <button class="btn dark full" style="margin-top:14px" data-nav="${meta.page}">${esc(meta.cta)} →</button>
     </div>`;
 
   $$('#results [data-nav]').forEach(b =>
     b.addEventListener('click', () => go(b.dataset.nav)));
 
-  setTimeout(() => {
-    $('#results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, 60);
+  if (shouldScroll){
+    setTimeout(() => {
+      $('#results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 60);
+  }
 }
 
 function runMatch(rawQuery){
@@ -709,7 +1102,8 @@ function runMatch(rawQuery){
     $('#voiceInput').focus();
     return;
   }
-  renderResults(classify(q), q);
+  lastSearchQuery = q;
+  renderResults(classify(q), q, true);
 }
 
 $('#askForm').addEventListener('submit', e => { e.preventDefault(); runMatch(); });
@@ -800,26 +1194,265 @@ micBtn.addEventListener('click', () => {
   }
 });
 
-/* ============ FORMS ============ */
-$('#skillForm').addEventListener('submit', e => {
+/* ============ FIRESTORE DATA FETCHING ============ */
+async function fetchCollectionOnce(name){
+  const snap = await getDocs(collection(db, name));
+  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+}
+
+async function subscribeCollections(){
+  try {
+    onSnapshot(
+      collection(db, 'mentors'),
+      (snap) => {
+        mentors = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        loadingState.mentors = false;
+        renderHomeRails();
+        renderMentors();
+        if (!$('#results').hidden && lastSearchQuery && classify(lastSearchQuery) === 'learn'){
+          renderResults('learn', lastSearchQuery, false);
+        }
+      },
+      (err) => {
+        loadingState.mentors = false;
+        renderHomeRails();
+        renderMentors();
+        toast(err.message || 'Failed to load mentors.');
+      }
+    );
+
+    onSnapshot(
+      collection(db, 'projects'),
+      (snap) => {
+        projects = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        loadingState.projects = false;
+        renderHomeRails();
+        renderProjects();
+        if (!$('#results').hidden && lastSearchQuery && classify(lastSearchQuery) === 'build'){
+          renderResults('build', lastSearchQuery, false);
+        }
+      },
+      (err) => {
+        loadingState.projects = false;
+        renderHomeRails();
+        renderProjects();
+        toast(err.message || 'Failed to load projects.');
+      }
+    );
+
+    onSnapshot(
+      collection(db, 'opportunities'),
+      (snap) => {
+        opportunities = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        loadingState.opportunities = false;
+        renderOpportunities();
+        if (!$('#results').hidden && lastSearchQuery && classify(lastSearchQuery) === 'grow'){
+          renderResults('grow', lastSearchQuery, false);
+        }
+      },
+      (err) => {
+        loadingState.opportunities = false;
+        renderOpportunities();
+        toast(err.message || 'Failed to load opportunities.');
+      }
+    );
+  } catch (err) {
+    loadingState = { mentors: false, projects: false, opportunities: false };
+    renderAllViews();
+    toast(err.message || 'Failed to connect to Firestore.');
+  }
+}
+
+/* ============ FORMS (FIRESTORE WRITES) ============ */
+async function ensureSignedInThen(action){
+  if (currentUser){
+    await action();
+    return;
+  }
+  try {
+    toast('Sign in with Google to submit.');
+    await triggerGooglePopup();
+    await action();
+  } catch (err) {
+    if (err?.code === 'auth/popup-blocked'){
+      pendingFormAction = action;
+      openAuthModal();
+    } else {
+      toast(err.message || 'Google sign-in is required to submit.');
+    }
+  }
+}
+
+async function submitMentorSkill(){
+  const skill = $('#skillInput').value.trim();
+  const location = $('#mentorLocationInput').value.trim();
+  const portfolioRaw = $('#mentorPortfolioInput').value.trim();
+  const quote = $('#mentorQuoteInput').value.trim();
+
+  if (!skill){
+    toast('Please enter your skill or field.');
+    $('#skillInput').focus();
+    return;
+  }
+  if (!location){
+    toast('Please enter your location or college.');
+    $('#mentorLocationInput').focus();
+    return;
+  }
+  if (!portfolioRaw){
+    toast('Please add a proof or portfolio link.');
+    $('#mentorPortfolioInput').focus();
+    return;
+  }
+  const portfolioLink = safeUrl(portfolioRaw);
+  if (!portfolioLink){
+    toast('Please enter a valid portfolio URL (e.g. https://behance.net/...).');
+    $('#mentorPortfolioInput').focus();
+    return;
+  }
+  if (!quote){
+    toast('Please add a short bio or quote.');
+    $('#mentorQuoteInput').focus();
+    return;
+  }
+
+  const submitBtn = $('#skillSubmitBtn');
+  const prevText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Publishing...';
+  toast('Saving mentor profile...');
+
+  try {
+    const displayName = currentUser.displayName || 'Student Mentor';
+    const tint = ALLOWED_AV_TINTS[Math.floor(Math.random() * ALLOWED_AV_TINTS.length)];
+    await addDoc(collection(db, 'mentors'), {
+      name: displayName,
+      initials: getInitials(displayName),
+      tint,
+      meta: `${skill} · ${location}`,
+      skill,
+      location,
+      portfolioLink,
+      cats: inferMentorCats(skill),
+      tags: [skill, 'Peer Mentor'],
+      quote,
+      authorId: currentUser.uid,
+      createdAt: serverTimestamp()
+    });
+    $('#skillForm').reset();
+    toast('Mentor profile published!');
+  } catch (err) {
+    toast(err.message || 'Failed to publish mentor profile.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = prevText;
+  }
+}
+
+async function submitProject(){
+  const name = $('#projectInput').value.trim();
+  const tagsRaw = $('#projectTagsInput').value.trim();
+  const desc = $('#projectDescInput').value.trim();
+  const repoRaw = $('#projectRepoInput').value.trim();
+
+  if (!name){
+    toast('Please enter your project name.');
+    $('#projectInput').focus();
+    return;
+  }
+  if (!tagsRaw){
+    toast('Please add at least one tech stack or tag.');
+    $('#projectTagsInput').focus();
+    return;
+  }
+  if (!desc){
+    toast('Please add a short project description.');
+    $('#projectDescInput').focus();
+    return;
+  }
+  if (!repoRaw){
+    toast('Please add a GitHub or repository link.');
+    $('#projectRepoInput').focus();
+    return;
+  }
+  const repoLink = safeUrl(repoRaw);
+  if (!repoLink){
+    toast('Please enter a valid repository URL (e.g. https://github.com/...).');
+    $('#projectRepoInput').focus();
+    return;
+  }
+
+  const tags = tagsRaw.split(',').map(t => t.trim()).filter(Boolean);
+  if (!tags.length){
+    toast('Please add comma-separated tags (e.g. Python, Web).');
+    $('#projectTagsInput').focus();
+    return;
+  }
+
+  const submitBtn = $('#projectSubmitBtn');
+  const prevText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+  toast('Saving project...');
+
+  try {
+    const emoji = PROJECT_EMOJIS[Math.floor(Math.random() * PROJECT_EMOJIS.length)];
+    const tint = ALLOWED_COVER_TINTS[Math.floor(Math.random() * ALLOWED_COVER_TINTS.length)];
+    const creator = currentUser.displayName || 'Student Builder';
+    await addDoc(collection(db, 'projects'), {
+      name,
+      meta: `By ${creator} · Open to teammates`,
+      emoji,
+      tint,
+      desc,
+      tags,
+      repoLink,
+      authorId: currentUser.uid,
+      createdAt: serverTimestamp()
+    });
+    $('#projectForm').reset();
+    toast('Project submitted!');
+  } catch (err) {
+    toast(err.message || 'Failed to submit project.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = prevText;
+  }
+}
+
+$('#skillForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const v = $('#skillInput').value.trim();
-  if (!v){ toast('Add a skill first.'); $('#skillInput').focus(); return; }
-  $('#skillInput').value = '';
-  openSheet('Demo profile started',
-    `Your mentor profile for “${v}” would go live here. In the real product this step includes skill verification and a short portfolio review before learners can book you.`,
-    'Nice');
+  await ensureSignedInThen(submitMentorSkill);
 });
 
-$('#projectForm').addEventListener('submit', e => {
+$('#projectForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const v = $('#projectInput').value.trim();
-  if (!v){ toast('Add a project name first.'); $('#projectInput').focus(); return; }
-  $('#projectInput').value = '';
-  openSheet('Project submission preview',
-    `“${v}” is ready for the next step. A production version would ask for a description, team details, portfolio or repository links, and verification consent.`,
-    'Got it');
+  await ensureSignedInThen(submitProject);
 });
+
+/* ============ BOOTSTRAP ============ */
+renderAuthArea(null);
+renderAllViews();
+
+try {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  googleProvider = new GoogleAuthProvider();
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    renderAuthArea(user);
+  });
+
+  subscribeCollections();
+} catch (err) {
+  loadingState = { mentors: false, projects: false, opportunities: false };
+  renderAllViews();
+  toast(err.message || 'Failed to initialize Firebase.');
+}
 </script>
 </body>
 </html>
+```
+```
