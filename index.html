@@ -628,10 +628,11 @@ $$('[data-nav]').forEach(b => b.addEventListener('click', () => go(b.dataset.nav
 /* ============ MATCHING ============ */
 function classify(q){
   const s = q.toLowerCase();
-  if (/(earn|teach|paid|money|income|tutor|sell|offer|gig)/.test(s)) return 'earn';
-  if (/(project|team|collaborat|build|github|hackathon|teammate|partner)/.test(s)) return 'build';
-  if (/(opportunit|grow|challenge|community|beyond)/.test(s)) return 'grow';
-  if (/(learn|mentor|python|design|sql|data|study|course|skill|help)/.test(s)) return 'learn';
+  // Added \b to prevent "earn" from matching inside "learn"
+  if (/\b(earn|teach|paid|money|income|tutor|sell|offer|gig)/.test(s)) return 'earn';
+  if (/\b(project|team|collaborat|build|github|hackathon|teammate|partner)/.test(s)) return 'build';
+  if (/\b(opportunit|grow|challenge|community|beyond)/.test(s)) return 'grow';
+  if (/\b(learn|mentor|python|design|sql|data|study|course|skill|help)/.test(s)) return 'learn';
   return 'grow';
 }
 
